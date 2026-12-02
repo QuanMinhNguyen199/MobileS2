@@ -51,3 +51,4 @@ File ZIP là bản chụp tại thời điểm build. Sau khi sửa mã nguồn 
 Đăng nhập và phản hồi AI hiện là mô phỏng trong frontend. GitHub Pages phục vụ giao diện tĩnh; không cung cấp API hay máy chủ xác thực cho ứng dụng này.
 
 Tài liệu: [Vite — static deploy](https://vite.dev/guide/static-deploy), [GitHub — deploy bằng Actions](https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically).
+# MobileS2
