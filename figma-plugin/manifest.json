@@ -5,5 +5,10 @@
   "main": "code.js",
   "editorType": ["figma"],
   "documentAccess": "dynamic-page",
-  "networkAccess": { "allowedDomains": ["none"] }
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Đồng bộ biến (Sáng + Tối)", "command": "variables" },
+    { "separator": true },
+    { "name": "Dựng design system", "command": "build" }
+  ]
 }

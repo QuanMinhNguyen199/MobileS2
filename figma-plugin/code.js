@@ -2,7 +2,8 @@
 // Chạy được nhiều lần: phần do plugin tạo được xóa và dựng lại theo tên cố định, không tạo trùng.
 // Cuối mỗi lần chạy, plugin tự kiểm tra (đủ thành phần, chồng lấn, tràn chữ, tương phản, màu chưa gắn biến)
 // và mở cửa sổ báo cáo có nút sao chép.
-// Cần sẵn: biến "GeoAgent / Color" + "GeoAgent / Size", kiểu chữ, đổ bóng, icon và các component bước đầu.
+// Lệnh "Dựng design system" cần sẵn khung "GeoAgent DS", kiểu chữ, đổ bóng, icon và các component bước đầu.
+// Lệnh "Đồng bộ biến (Sáng + Tối)" chạy trên file bất kỳ: tạo đủ bộ biến Global / Alias (Light, Dark) / Component / Size.
 
 const log = [];
 
@@ -397,7 +398,7 @@ async function main() {
         const model = row.children[0]; if (!model) continue;
         const card = model.clone(); row.appendChild(card); card.name = name;
         const sw = card.findChild((n) => n.name === "Swatch");
-        // Ô màu trong suốt cần nền phía sau mới thấy được (đỏ cho màu trên sidebar, trắng cho lớp phủ)
+        // Ô màu trong suốt cần nền phía sau mới thấy được (xanh cho màu trên sidebar, trắng cho lớp phủ)
         sw.fills = [paint(group === "surface" ? "surface/surface" : "sidebar/frame"), paint(name)];
         const v = V[name], val = Object.values(v.valuesByMode)[0];
         const tx = card.findAll((n) => n.type === "TEXT");
@@ -439,10 +440,10 @@ async function main() {
     const ibInfo = splitAtFrameRow(set("Icon Button"), 48 + 3 * 36 + 2 * 24);
     const avInfo = splitAtFrameRow(set("Avatar"), 48 + 22 + 28 + 32 + 36 + 40 + 4 * 20);
     if (ibInfo.frameTop < ibInfo.otherBottom || avInfo.frameTop < avInfo.otherBottom) throw new Error("Hàng Frame chưa tách khỏi các hàng khác");
-    log.push("~ Icon Button, Avatar: nền tách trắng/đỏ");
+    log.push("~ Icon Button, Avatar: nền tách trắng/xanh");
   }
 
-  // Nút icon trên nền trắng / đỏ với icon chỉ định (dùng component Icon Button có sẵn)
+  // Nút icon trên nền trắng / xanh với icon chỉ định (dùng component Icon Button có sẵn)
   const iconButton = (iconName, tone = "Sheet", state = "Default") => {
     const b = variant("Icon Button", `Tone=${tone}, State=${state}`);
     const key = Object.keys(b.componentProperties).find((x) => x.split("#")[0] === "Icon");
@@ -465,7 +466,7 @@ async function main() {
 
   // ---------- 1. Conversation Item ----------
   {
-    const stage = block("Conversation Item", "Một phiên chat trong sidebar: một dòng chủ đề (chữ 13), bo tròn, cao 36. Chưa đọc: chữ đậm và chấm vàng. Yêu thích: ngôi sao. Rê chuột / focus: hiện nút ⋮ (tùy chọn phiên). Đang chọn: viên trắng ấm, chữ đỏ. Rộng 248 (sidebar 264, lề 8). Cảm ứng: cao 44, chữ 15 (Body/Sidebar touch), sao 16, nút ⋮ 40 luôn hiện (xem ngăn kéo điện thoại).", "Sidebar.jsx");
+    const stage = block("Conversation Item", "Một phiên chat trong sidebar: một dòng chủ đề (chữ 13), bo tròn, cao 36. Chưa đọc: chữ đậm và chấm vàng. Yêu thích: ngôi sao. Rê chuột / focus: hiện nút ⋮ (tùy chọn phiên). Đang chọn: viên trắng, chữ xanh. Rộng 248 (sidebar 264, lề 8). Cảm ứng: cao 44, chữ 15 (Body/Sidebar touch), sao 16, nút ⋮ 40 luôn hiện (xem ngăn kéo điện thoại).", "Sidebar.jsx");
     if (stage) {
       stage.fills = [paint("sidebar/frame")];
       const comps = [];
@@ -476,7 +477,7 @@ async function main() {
         fixed(c, 248, 36); radius(c, "radius/full");
         c.fills = sel ? [paint("sidebar/frame-active")] : hover ? [paint("sidebar/frame-hover")] : [];
         const ink = sel ? "sidebar/on-frame-active" : "sidebar/on-frame";
-        const t = unread === "Yes" && !sel ? T("Kiểm tra số dư tài khoản 131", 13, 18, "Semi Bold", ink) : TX("Kiểm tra số dư tài khoản 131", "Body/Small", ink);
+        const t = unread === "Yes" && !sel ? T("Kiểm tra tiến độ đề tài cấp thành phố", 13, 18, "Semi Bold", ink) : TX("Kiểm tra tiến độ đề tài cấp thành phố", "Body/Small", ink);
         t.name = "Topic"; c.appendChild(t); oneLine(t);
         const star = icon("favorite", 14, ink); star.name = "Favorite"; c.appendChild(star);
         for (const n of star.findAll((x) => "fills" in x && x.type !== "INSTANCE")) n.fills = [paint(ink)];
@@ -485,7 +486,7 @@ async function main() {
         comps.push(c);
       }
       const s = makeSet(stage, "Conversation Item", comps, "Phiên chat trong Sidebar.jsx (li > button + nút ⋮ PopupMenu).", { dir: "VERTICAL", gap: 12, bg: "sidebar/frame", align: "MIN" });
-      const tp = s.addComponentProperty("Topic", "TEXT", "Kiểm tra số dư tài khoản 131");
+      const tp = s.addComponentProperty("Topic", "TEXT", "Kiểm tra tiến độ đề tài cấp thành phố");
       const fp = s.addComponentProperty("Favorite", "BOOLEAN", false);
       for (const c of s.children) {
         c.findOne((n) => n.name === "Topic").componentPropertyReferences = { characters: tp };
@@ -496,7 +497,7 @@ async function main() {
 
   // ---------- 2. Search Field ----------
   {
-    const stage = block("Search Field", "Ô tìm hội thoại trên nền đỏ: cao 36 (cảm ứng 44, chữ 15), bo tròn, nền đỏ tối, viền frame-edge, chữ 13. Nút xóa (28, icon close 16) chỉ hiện khi đã gõ. Focus: viền và vòng on-frame.", "Sidebar.jsx");
+    const stage = block("Search Field", "Ô tìm hội thoại trên nền xanh: cao 36 (cảm ứng 44, chữ 15), bo tròn, nền xanh đậm, viền frame-edge, chữ 13. Nút xóa (28, icon close 16) chỉ hiện khi đã gõ. Focus: viền và vòng on-frame.", "Sidebar.jsx");
     if (stage) {
       stage.fills = [paint("sidebar/frame")];
       const comps = [];
@@ -506,7 +507,7 @@ async function main() {
         fixed(c, 240, 36); radius(c, "radius/full");
         c.fills = [paint("sidebar/frame-sunken")];
         stroke(c, state === "Focus" ? "sidebar/on-frame" : "sidebar/frame-edge", state === "Focus" ? 2 : 1);
-        const t = TX(state === "Filled" ? "thuế" : "Tìm hội thoại", "Body/Small", state === "Filled" ? "sidebar/on-frame" : "sidebar/on-frame-muted"); t.name = "Text";
+        const t = TX(state === "Filled" ? "nhiệm vụ" : "Tìm hội thoại", "Body/Small", state === "Filled" ? "sidebar/on-frame" : "sidebar/on-frame-muted"); t.name = "Text";
         c.appendChild(t); oneLine(t);
         if (state === "Filled") {
           const x = AL("HORIZONTAL", { name: "Clear", primaryAxisAlignItems: "CENTER", counterAxisAlignItems: "CENTER" });
@@ -615,7 +616,7 @@ async function main() {
 
   // ---------- 6. Message ----------
   {
-    const stage = block("Message", "Tin của người dùng: bong bóng hồng thương hiệu, góc dưới phải nhọn 6px, chỉ có giờ gửi nằm dưới (không avatar: bên phải luôn là người dùng). Hỏi tiếp: phần trích nằm trên bong bóng, vạch đỏ bên trái, icon ↩, tối đa 2 dòng; bôi đen thì là nguyên văn đoạn chọn, trả lời cả câu trả lời thì là dàn ý (các tiêu đề nối bằng ·). Không có dòng tiêu đề “Trả lời GeoAgent”. Tin của bot: dòng tên + giờ, thẻ trắng viền bubble-edge, góc trên trái nhọn, có tiêu đề, đoạn văn, danh sách chấm đỏ và bảng; bên dưới là Answer Footer.", "ChatPane.jsx, MessageContent.jsx");
+    const stage = block("Message", "Tin của người dùng: bong bóng xanh nhạt thương hiệu, góc dưới phải nhọn 6px, chỉ có giờ gửi nằm dưới (không avatar: bên phải luôn là người dùng). Hỏi tiếp: phần trích nằm trên bong bóng, vạch xanh bên trái, icon ↩, tối đa 2 dòng; bôi đen thì là nguyên văn đoạn chọn, trả lời cả câu trả lời thì là dàn ý (các tiêu đề nối bằng ·). Không có dòng tiêu đề “Trả lời GeoAgent”. Tin của bot: dòng tên + giờ, thẻ trắng viền bubble-edge, góc trên trái nhọn, có tiêu đề, đoạn văn, danh sách chấm xanh và bảng; bên dưới là Answer Footer.", "ChatPane.jsx, MessageContent.jsx");
     if (stage) {
       stage.counterAxisAlignItems = "MIN";
       const u = comp("Message / User", "VERTICAL", { itemSpacing: 6, counterAxisAlignItems: "MAX" });
@@ -625,12 +626,12 @@ async function main() {
       q.fills = [paint("surface/surface-2")]; q.topLeftRadius = q.bottomLeftRadius = 0; q.setBoundVariable("topRightRadius", V["radius/lg"]); q.setBoundVariable("bottomRightRadius", V["radius/lg"]);
       q.strokes = [paint("text/link")]; q.strokeLeftWeight = 2; q.strokeTopWeight = q.strokeRightWeight = q.strokeBottomWeight = 0; q.strokeAlign = "INSIDE";
       u.appendChild(q); q.layoutSizingHorizontal = "FILL";
-      const qt = TX("Thuế TNDN phải nộp 3,66 tỷ tương ứng với thu nhập tính thuế 18,31 tỷ × 20%.", "Body/Small", "text/ink-2"); qt.name = "Quote text";
+      const qt = TX("Tỷ lệ giải ngân 72% tương ứng 297 tỷ đã giải ngân trên dự toán 412 tỷ.", "Body/Small", "text/ink-2"); qt.name = "Quote text";
       q.appendChild(icon("reply", 14, "text/ink-2")); q.appendChild(qt); wrapText(qt); qt.textTruncation = "ENDING"; qt.maxLines = 2;
       const b = AL("HORIZONTAL", { name: "Bubble" }); b.paddingLeft = b.paddingRight = 16; b.paddingTop = b.paddingBottom = 10;
       b.fills = [paint("brand/brand-soft")]; radii(b, "radius/bubble", "radius/bubble", "radius/bubble-tip", "radius/bubble");
       u.appendChild(b); b.layoutSizingHorizontal = "FILL";
-      const ut = TX("Phân tích nghĩa vụ thuế năm 2025 và so sánh với 2024.", "Body/Bubble"); ut.name = "Text";
+      const ut = TX("Tổng hợp tình hình nhiệm vụ KH&CN cấp thành phố năm 2025 và so sánh với 2024.", "Body/Bubble"); ut.name = "Text";
       b.appendChild(ut); wrapText(ut);
       const meta = AL("HORIZONTAL", { name: "Meta", itemSpacing: 8, counterAxisAlignItems: "CENTER" }); u.appendChild(meta);
       const tm = TX("09:12", "Caption/Default", "text/ink-2"); tm.name = "Time"; meta.appendChild(tm);
@@ -647,7 +648,7 @@ async function main() {
       ur.setProperties({ [rp]: true, [tp]: "Giải thích kỹ hơn phần này" }); stage.appendChild(ur);
       // Ví dụ trả lời cả câu trả lời: phần trích là dàn ý (toPreview trong answerText.js)
       const ua = u.createInstance(); ua.name = "Message / User (Reply answer)";
-      ua.setProperties({ [rp]: true, [qp]: "1. Thuế GTGT · 2. Thuế TNDN · 3. Tổng thuế phải nộp cả năm · 4. So sánh với 2024", [tp]: "Giải thích kỹ phần TNDN" }); stage.appendChild(ua);
+      ua.setProperties({ [rp]: true, [qp]: "1. Nhiệm vụ KH&CN cấp thành phố · 2. Kinh phí sự nghiệp KH&CN · 3. Sở hữu trí tuệ · 4. So sánh với 2024", [tp]: "Giải thích kỹ phần kinh phí" }); stage.appendChild(ua);
 
       const m = comp("Message / Bot", "VERTICAL", { itemSpacing: 8 });
       const hr = AL("HORIZONTAL", { name: "Sender", itemSpacing: 8, counterAxisAlignItems: "CENTER" }); m.appendChild(hr);
@@ -659,7 +660,7 @@ async function main() {
       shadow(card, "Shadow/Bot bubble");
       m.appendChild(card); fixedWidth(m, 640); fill(card);
       const h3 = TX("Nhận xét", "Heading/Message heading"); card.appendChild(h3); wrapText(h3);
-      const p = TX("Tổng thuế phải nộp giảm 36% so với năm trước, trong khi:", "Body/Message"); card.appendChild(p); wrapText(p);
+      const p = TX("Số nhiệm vụ mở mới tăng 21% so với năm trước, trong khi:", "Body/Message"); card.appendChild(p); wrapText(p);
       const list = AL("VERTICAL", { name: "List", itemSpacing: 4 }); card.appendChild(list); fill(list);
       for (const it of ["Doanh thu tăng 525%", "Lợi nhuận kế toán tăng 11,6%"]) {
         const li = AL("HORIZONTAL", { name: "Item", itemSpacing: 10, counterAxisAlignItems: "MIN" }); list.appendChild(li); fill(li);
@@ -703,7 +704,7 @@ async function main() {
     const stage = block("Data Table", "Bảng trong câu trả lời: chỉ đường kẻ ngang, cột đầu căn trái, cột số căn phải với chữ số đều nhau. Bảng rộng thì cuộn ngang trong khung, không làm vỡ trang.", "MessageContent.jsx › DataTable");
     if (stage) {
       const c = comp("Data Table", "VERTICAL");
-      const rows = [["Loại thuế", "2024", "2025", "Biến động"], ["GTGT phải nộp", "0", "0", "—"], ["TNDN phải nộp", "5,70 tỷ", "3,66 tỷ", "-36%"], ["Tổng thuế", "5,70 tỷ", "3,66 tỷ", "-36%"]];
+      const rows = [["Chỉ tiêu", "2024", "2025", "Biến động"], ["Nhiệm vụ mở mới", "38", "46", "+21%"], ["Kinh phí giải ngân", "254 tỷ", "297 tỷ", "+17%"], ["Đơn sáng chế, GPHI", "71", "89", "+25%"]];
       const widths = [160, 96, 96, 104];
       rows.forEach((r, i) => {
         const row = AL("HORIZONTAL", { name: i === 0 ? "Head" : "Row " + i }); c.appendChild(row);
@@ -723,7 +724,7 @@ async function main() {
 
   // ---------- 9. Composer ----------
   {
-    const stage = block("Composer", "Ô soạn tin dính đáy khung chat: bo 28, viền line-strong, bóng Composer, cao tối thiểu 56. Trái: đính kèm. Phải: micro; khi đã gõ, nút gửi đỏ xuất hiện và micro dịch sang trái. Hỏi tiếp (Reply, Reply answer): thẻ trong khung, phía trên ô nhập, không có dòng tiêu đề (nền surface-2, vạch đỏ 3px, icon ↩, tối đa 2 dòng, nút ✕ hoặc Esc để bỏ). Bôi đen: nguyên văn đoạn chọn; cả câu trả lời: dàn ý các tiêu đề. Mất mạng: dòng báo phía trên ô, vẫn gõ được; tin gửi lúc đó hiện Chưa gửi được + Thử lại. Enter gửi, Shift+Enter xuống dòng.", "Composer.jsx");
+    const stage = block("Composer", "Ô soạn tin dính đáy khung chat: bo 28, viền line-strong, bóng Composer, cao tối thiểu 56. Trái: đính kèm. Phải: micro; khi đã gõ, nút gửi xanh xuất hiện và micro dịch sang trái. Hỏi tiếp (Reply, Reply answer): thẻ trong khung, phía trên ô nhập, không có dòng tiêu đề (nền surface-2, vạch xanh 3px, icon ↩, tối đa 2 dòng, nút ✕ hoặc Esc để bỏ). Bôi đen: nguyên văn đoạn chọn; cả câu trả lời: dàn ý các tiêu đề. Mất mạng: dòng báo phía trên ô, vẫn gõ được; tin gửi lúc đó hiện Chưa gửi được + Thử lại. Enter gửi, Shift+Enter xuống dòng.", "Composer.jsx");
     if (stage) {
       const comps = [];
       for (const state of ["Empty", "Typing", "Reply", "Reply answer", "Offline"]) {
@@ -752,7 +753,7 @@ async function main() {
           // Icon 14 trong ô cao 18 (= dòng chữ Body/Small) để thẳng dòng đầu, như mt-0.5 trong code
           const riBox = AL("HORIZONTAL", { name: "Icon", primaryAxisAlignItems: "CENTER", counterAxisAlignItems: "CENTER" }); fixed(riBox, 14, 18);
           riBox.appendChild(icon("reply", 14, "text/ink-2")); body.appendChild(riBox);
-          const qt = TX(state === "Reply" ? "Thuế TNDN phải nộp 3,66 tỷ tương ứng với thu nhập tính thuế 18,31 tỷ × 20%." : "1. Thuế GTGT · 2. Thuế TNDN · 3. Tổng thuế phải nộp cả năm · 4. So sánh với 2024", "Body/Small", "text/ink-2"); qt.name = "Quote text";
+          const qt = TX(state === "Reply" ? "Tỷ lệ giải ngân 72% tương ứng 297 tỷ đã giải ngân trên dự toán 412 tỷ." : "1. Nhiệm vụ KH&CN cấp thành phố · 2. Kinh phí sự nghiệp KH&CN · 3. Sở hữu trí tuệ · 4. So sánh với 2024", "Body/Small", "text/ink-2"); qt.name = "Quote text";
           body.appendChild(qt); wrapText(qt); qt.textTruncation = "ENDING"; qt.maxLines = 2;
           const x = AL("HORIZONTAL", { name: "Bỏ trích dẫn (Esc)", primaryAxisAlignItems: "CENTER", counterAxisAlignItems: "CENTER" });
           fixed(x, 32, 32); radius(x, "radius/full"); x.appendChild(icon("close", 16, "text/ink-2")); q.appendChild(x);
@@ -765,7 +766,7 @@ async function main() {
         const field = AL("HORIZONTAL", { name: "Field", counterAxisAlignItems: "CENTER" }); field.paddingLeft = field.paddingRight = 4; field.paddingTop = field.paddingBottom = 8;
         rowIn.appendChild(field); field.layoutGrow = 1; field.layoutSizingHorizontal = "FILL"; field.layoutSizingVertical = "HUG";
         const typed = state === "Typing" || state === "Reply" || state === "Reply answer";
-        const t = TX(state === "Typing" ? "Hạn nộp hồ sơ quyết toán thuế TNDN là khi nào?" : state === "Reply" ? "Giải thích kỹ hơn phần này" : state === "Reply answer" ? "Giải thích kỹ phần TNDN" : "Hỏi GeoAgent", "Body/Input", typed ? "text/ink" : "text/ink-2"); t.name = "Text";
+        const t = TX(state === "Typing" ? "Thủ tục đăng ký nhiệm vụ KH&CN cấp thành phố gồm những gì?" : state === "Reply" ? "Giải thích kỹ hơn phần này" : state === "Reply answer" ? "Giải thích kỹ phần kinh phí" : "Hỏi GeoAgent", "Body/Input", typed ? "text/ink" : "text/ink-2"); t.name = "Text";
         field.appendChild(t); wrapText(t);
         const mic = variant("Round Button", "Type=Ghost, State=Default");
         { const k = Object.keys(mic.componentProperties).find((x) => x.split("#")[0] === "Icon"); if (k) mic.setProperties({ [k]: iconComp("microphone").id }); }
@@ -812,13 +813,13 @@ async function main() {
         const gap = (px) => { const g = figma.createFrame(); g.name = "Gap"; g.resize(1, px); g.fills = []; return g; };
         if (type === "Delete") {
           c.appendChild(gap(8));
-          const d = TX("“Kiểm tra số dư tài khoản 131” và toàn bộ tin nhắn trong phiên sẽ bị xóa. Không thể hoàn tác.", "Body/Default", "text/ink-2"); c.appendChild(d); wrapText(d);
+          const d = TX("“Kiểm tra tiến độ đề tài cấp thành phố” và toàn bộ tin nhắn trong phiên sẽ bị xóa. Không thể hoàn tác.", "Body/Default", "text/ink-2"); c.appendChild(d); wrapText(d);
         } else {
           c.appendChild(gap(16));
           const inp = AL("HORIZONTAL", { name: "Input", counterAxisAlignItems: "CENTER" }); inp.paddingLeft = inp.paddingRight = 12;
           inp.counterAxisSizingMode = "FIXED"; inp.resize(inp.width, 44); radius(inp, "radius/xl"); stroke(inp, "state/focus", 2);
           c.appendChild(inp); inp.layoutSizingHorizontal = "FILL";
-          const v = TX("Phân tích nghĩa vụ thuế 2025 so với 2024", "Body/Default"); inp.appendChild(v); oneLine(v);
+          const v = TX("Tổng hợp nhiệm vụ KH&CN 2025 so với 2024", "Body/Default"); inp.appendChild(v); oneLine(v);
         }
         c.appendChild(gap(20));
         const row = AL("HORIZONTAL", { name: "Actions", itemSpacing: 8, primaryAxisAlignItems: "MAX" }); c.appendChild(row); row.layoutSizingHorizontal = "FILL";
@@ -831,14 +832,14 @@ async function main() {
 
   // ---------- 12. Empty State ----------
   {
-    const stage = block("Empty State", "Phiên mới (bấm Cuộc trò chuyện mới): lời mời và 3 câu hỏi gợi ý về thuế/kế toán, bấm là gửi luôn. Câu hỏi đầu tiên thành tên phiên trong danh sách.", "ChatPane.jsx");
+    const stage = block("Empty State", "Phiên mới (bấm Cuộc trò chuyện mới): lời mời và 3 câu hỏi gợi ý về KH&CN, bấm là gửi luôn. Câu hỏi đầu tiên thành tên phiên trong danh sách.", "ChatPane.jsx");
     if (stage) {
       const c = comp("Empty State", "VERTICAL", { itemSpacing: 20 });
       fixedWidth(c, 576);
       const head = AL("HORIZONTAL", { name: "Heading", itemSpacing: 12, counterAxisAlignItems: "CENTER" }); c.appendChild(head);
       head.appendChild(tryVariant("Bot Avatar", ["Size=36", "Size=28"]));
       head.appendChild(TX("Bạn cần GeoAgent hỗ trợ việc gì?", "Display/Welcome title"));
-      for (const q of ["So sánh nghĩa vụ thuế TNDN năm 2025 với 2024", "Hạn nộp hồ sơ quyết toán thuế TNDN là khi nào?", "Giải thích cách tính thuế GTGT phải nộp theo phương pháp khấu trừ"]) {
+      for (const q of ["So sánh nhiệm vụ KH&CN năm 2025 với 2024", "Thủ tục đăng ký nhiệm vụ KH&CN cấp thành phố gồm những gì?", "Tình hình giải ngân kinh phí sự nghiệp KH&CN năm nay"]) {
         const s = AL("HORIZONTAL", { name: "Suggestion", counterAxisAlignItems: "CENTER" }); s.paddingLeft = s.paddingRight = 16; s.paddingTop = s.paddingBottom = 12;
         s.fills = [paint("surface/surface")]; stroke(s, "border/bubble-edge"); radius(s, "radius/2xl");
         c.appendChild(s); s.layoutSizingHorizontal = "FILL";
@@ -863,7 +864,7 @@ async function main() {
     const row = AL("HORIZONTAL", { name: "Screens", itemSpacing: 48, counterAxisAlignItems: "MIN", layoutWrap: "WRAP", counterAxisSpacing: 48 }); patSec.appendChild(row); fill(row);
     const label = (frame, text) => { const w = AL("VERTICAL", { name: text, itemSpacing: 12 }); w.appendChild(T(text, 16, 24, "Semi Bold")); w.appendChild(frame); row.appendChild(w); };
 
-    // Thẻ đăng nhập trên nền đỏ
+    // Thẻ đăng nhập trên nền xanh
     const login = figma.createFrame(); login.name = "Login"; login.fills = [paint("sidebar/frame")];
     login.layoutMode = "VERTICAL"; login.primaryAxisSizingMode = "FIXED"; login.counterAxisSizingMode = "FIXED"; login.resize(560, 640);
     login.primaryAxisAlignItems = "CENTER"; login.counterAxisAlignItems = "CENTER"; login.cornerRadius = 16; login.clipsContent = true;
@@ -876,7 +877,7 @@ async function main() {
     cardL.appendChild(gap(20));
     const wt = TX("Chào mừng tới GeoAgent", "Display/Welcome title"); wt.textAlignHorizontal = "CENTER"; cardL.appendChild(wt);
     cardL.appendChild(gap(8));
-    const ws = TX("Trợ lý AI cho nghiệp vụ thuế và kế toán.", "Body/Default", "text/ink-2"); ws.textAlignHorizontal = "CENTER"; cardL.appendChild(ws); wrapText(ws);
+    const ws = TX("Trợ lý AI của Sở Khoa học và Công nghệ Hà Nội.", "Body/Default", "text/ink-2"); ws.textAlignHorizontal = "CENTER"; cardL.appendChild(ws); wrapText(ws);
     cardL.appendChild(gap(28));
     const btn = variant("Button / Primary", "State=Default"); cardL.appendChild(btn); btn.layoutSizingHorizontal = "FILL";
     cardL.appendChild(gap(20));
@@ -912,7 +913,7 @@ async function main() {
     const fbar = compSec.findOne((n) => n.type === "COMPONENT" && n.name === "Filter Bar").createInstance(); fw.appendChild(fbar); fbar.layoutSizingHorizontal = "FILL";
     const list = AL("VERTICAL", { name: "List", itemSpacing: 2 }); list.paddingLeft = list.paddingRight = 8; list.paddingTop = list.paddingBottom = 8;
     side.appendChild(list); fill(list); list.layoutGrow = 1;
-    const convs = [["Phân tích nghĩa vụ thuế 2025 so với 2024", "Selected", "No", true], ["Kiểm tra số dư tài khoản 131", "Default", "Yes", false], ["Kiểm thử bản cập nhật mới", "Default", "No", true], ["Hạn nộp hồ sơ quyết toán thuế TNDN", "Hover", "No", false]];
+    const convs = [["Tổng hợp nhiệm vụ KH&CN 2025 so với 2024", "Selected", "No", true], ["Kiểm tra tiến độ đề tài cấp thành phố", "Default", "Yes", false], ["Kiểm thử bản cập nhật mới", "Default", "No", true], ["Thủ tục đăng ký nhiệm vụ KH&CN", "Hover", "No", false]];
     for (const [topic, st, un, fav] of convs) { const it = variant("Conversation Item", `State=${st}, Unread=${un}`); setProp(it, "Topic", topic); setProp(it, "Favorite", fav); list.appendChild(it); it.layoutSizingHorizontal = "FILL"; }
     const me = AL("HORIZONTAL", { name: "User (mở Menu / Account)", itemSpacing: 12, counterAxisAlignItems: "CENTER" }); me.paddingLeft = me.paddingRight = 16; me.paddingTop = me.paddingBottom = 12;
     me.strokes = [paint("sidebar/divider")]; me.strokeTopWeight = 1; me.strokeBottomWeight = 0; me.strokeLeftWeight = 0; me.strokeRightWeight = 0;
@@ -1063,7 +1064,7 @@ async function main() {
     // Danh sách: hàng min-h-11, chữ 15, sao 16, chấm 8, nút ⋮ 40 luôn hiện
     const dList = AL("VERTICAL", { name: "List", itemSpacing: 2 }); dList.paddingLeft = dList.paddingRight = 8; dList.paddingTop = dList.paddingBottom = 8;
     dr.appendChild(dList); fill(dList); dList.layoutGrow = 1;
-    const dConvs = [["Phân tích nghĩa vụ thuế 2025 so với 2024", true, false, true], ["Kiểm tra số dư tài khoản 131", false, true, false], ["Kiểm thử bản cập nhật mới", false, false, true], ["Hạn nộp hồ sơ quyết toán thuế TNDN", false, false, false]];
+    const dConvs = [["Tổng hợp nhiệm vụ KH&CN 2025 so với 2024", true, false, true], ["Kiểm tra tiến độ đề tài cấp thành phố", false, true, false], ["Kiểm thử bản cập nhật mới", false, false, true], ["Thủ tục đăng ký nhiệm vụ KH&CN", false, false, false]];
     for (const [topic, sel, unread, fav] of dConvs) {
       const r = AL("HORIZONTAL", { name: "Conversation Item (cảm ứng)" + (sel ? " · Selected" : unread ? " · Unread" : ""), itemSpacing: 8, counterAxisAlignItems: "CENTER" });
       r.paddingLeft = 12; r.paddingRight = 4; dList.appendChild(r); fill(r); r.counterAxisSizingMode = "FIXED"; r.resize(r.width, 44); fill(r); radius(r, "radius/full");
@@ -1158,11 +1159,11 @@ const RADIUS_ORDER = ["lg", "xl", "2xl", "bubble", "bubble-tip", "composer"];
 const RADIUS_DESC = { lg: "rounded-lg: nút icon, chọn ngôn ngữ", xl: "rounded-xl: nút chính", "2xl": "rounded-2xl: thẻ đăng nhập, mục sidebar", bubble: "Bong bóng tin", "bubble-tip": "Góc nhọn của bong bóng (phía người gửi)", composer: "Ô soạn tin" };
 
 const REACT_DOC = {
-  "Icon Button": "React: <IconButton label=\"Mở danh sách hội thoại\" tone=\"sheet\"><MenuIcon /></IconButton> (src/improved/components/ui.jsx).\nTone=Sheet → tone=\"sheet\" (mặc định, trên nền trắng) · Tone=Frame → tone=\"frame\" (trên sidebar đỏ).\nState chỉ là trạng thái CSS (hover, focus-visible), không phải prop. Icon: đổi bằng component icon tương ứng trong icons.jsx.",
+  "Icon Button": "React: <IconButton label=\"Mở danh sách hội thoại\" tone=\"sheet\"><MenuIcon /></IconButton> (src/improved/components/ui.jsx).\nTone=Sheet → tone=\"sheet\" (mặc định, trên nền trắng) · Tone=Frame → tone=\"frame\" (trên sidebar xanh).\nState chỉ là trạng thái CSS (hover, focus-visible), không phải prop. Icon: đổi bằng component icon tương ứng trong icons.jsx.",
   "Button / Primary": "Markup trong Welcome.jsx: <button data-login-button className=\"flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-button-primary-bg text-button text-button-primary-label hover:bg-button-primary-bg-hover active:bg-button-primary-bg-pressed\"><SignInIcon size={18} />Đăng nhập</button>",
   "Round Button": "Composer.jsx. Type=Send: size-10 rounded-full bg-composer-send-bg text-composer-send-icon hover:bg-composer-send-bg-hover. Type=Ghost: nút đính kèm và micro (size-10 rounded-full text-composer-icon hover:bg-composer-icon-bg-hover hover:text-composer-icon-hover).",
   "Scroll Button": "ChatPane.jsx › <ScrollButton label=\"Lên đầu hội thoại\" onClick={fn} disabled={atTop}><ChevronUp /></ScrollButton>. size-9 rounded-full border-scroll-button-border bg-scroll-button-bg shadow-float; ẩn khi disabled. Chỉ trên máy tính.",
-  "Avatar": "React: <Avatar name=\"Nguyễn Minh Quân\" size={28} tone=\"frame\" /> (ui.jsx).\nTone=Red/Amber/Teal/Violet: KHÔNG truyền tone, code tự chọn theo chữ cái đầu tên.\nTone=Frame → tone=\"frame\" (trên sidebar đỏ) · Tone=Selected → tone=\"selected\" · Size → size={…}.",
+  "Avatar": "React: <Avatar name=\"Nguyễn Minh Quân\" size={28} tone=\"frame\" /> (ui.jsx).\nTone=Red/Amber/Teal/Violet: KHÔNG truyền tone, code tự chọn theo chữ cái đầu tên.\nTone=Frame → tone=\"frame\" (trên sidebar xanh) · Tone=Selected → tone=\"selected\" · Size → size={…}.",
   "Bot Avatar": "React: <BotAvatar size={28} /> (ui.jsx). Nền bg-bot-avatar-bg, icon AssistantIcon màu text-bot-avatar-icon, cỡ icon = 76% avatar (dấu hiệu thương hiệu dạng khối).",
   "Conversation Item": "Sidebar.jsx (li.group/item > button[data-id] + PopupMenu ⋮). text-small; Default: text-sidebar-item-text hover:bg-sidebar-item-bg-hover; Selected (aria-current): bg-sidebar-item-bg-selected text-sidebar-item-text-selected; Unread: font-unread + chấm bg-sidebar-unread-dot; Favorite: <FavoriteIcon size={14} fill=\"currentColor\" />. Nút ⋮ hiện khi hover/focus-within (cảm ứng luôn hiện). Cảm ứng (pointer-coarse:): pointer-coarse:min-h-11 pointer-coarse:text-sidebar-touch (15/20), sao 16, nút ⋮ size-10 icon 20, pr-12; xem ngăn kéo ở 06 Pattern.",
   "Search Field": "Sidebar.jsx (label > input type=search). h-9 pointer-coarse:h-11 rounded-full border-search-border bg-search-bg px-4 text-small pointer-coarse:text-sidebar-touch; focus-within:border-search-border-focus focus-within:ring-1. Nút xóa chỉ hiện khi có chữ; Esc xóa.",
@@ -1180,7 +1181,7 @@ const REACT_DOC = {
   "Dialog": "ConversationDialogs.jsx: <DeleteDialog target={{ id, topic }} onConfirm={…} onDone={…} /> · <RenameDialog target={…} onSave={…} onDone={…} />. <dialog closedby=\"any\"> showModal; w-[min(24rem,calc(100vw-2rem))] rounded-2xl border-menu-border bg-menu-bg p-5 shadow-card.",
   "Empty State": "ChatPane.jsx khi conversation.messages.length === 0: h2 text-display + 3 nút gợi ý (SUGGESTIONS) gọi onSend(câu hỏi).",
   "Typing Indicator": "ChatPane.jsx (prop typing). 3 chấm size-1.5 bg-chat-typing-dot animate-blink lệch 200ms; role=status; motion-reduce:animate-none.",
-  "Data Table": "MessageContent block: { type: \"table\", head: [\"Loại thuế\", …], rows: [[…]] }. Đầu cột text-xs font-medium text-table-head-text border-b border-table-head-border; hàng text-sm border-b border-table-row-border; cột số căn phải tabular-nums."
+  "Data Table": "MessageContent block: { type: \"table\", head: [\"Chỉ tiêu\", …], rows: [[…]] }. Đầu cột text-xs font-medium text-table-head-text border-b border-table-head-border; hàng text-sm border-b border-table-row-border; cột số căn phải tabular-nums."
 };
 
 // Xuất token theo đúng cấu trúc tokens/geoagent.tokens.json (chuẩn W3C DTCG) để chạy npm run tokens
@@ -1257,7 +1258,7 @@ async function exportTokens() {
 // Đổi màu cho dự án khác: chỉ sửa giá trị trong "GeoAgent / Global". Alias và Component tự theo.
 // Mã màu lấy đúng từ src/index.css và code component; không màu nào trên màn hình bị đổi.
 // <token-data> SINH TỰ ĐỘNG bởi npm run tokens từ tokens/geoagent.tokens.json. Không sửa tay.
-const TOKEN_DATA = {"primitives":[["base/white","#ffffff"],["blue/50","#eaf2fc"],["blue/100","#dce8f8"],["blue/200","#b8d1f2"],["blue/300","#7cc4ff"],["blue/350","#6aa9ff"],["blue/400","#4fa3ff"],["blue/500","#3d8fef"],["blue/600","#1c6ed6"],["blue/650","#1a5db5"],["blue/700","#0b4fa8"],["blue/800","#093f86"],["blue/850","#08397a"],["blue/900","#072f66"],["blue/920","#15315a"],["navy/900","#0b1f44"],["slate/25","#f7f9fc"],["slate/50","#f2f5f9"],["slate/100","#eef2f7"],["slate/200","#e6ebf2"],["slate/250","#e2e8f0"],["slate/300","#d5dce8"],["slate/350","#d0d9e6"],["slate/400","#c2ccda"],["slate/500","#8a95a8"],["slate/700","#526079"],["night/50","#f2f6fc"],["night/300","#a9b6cc"],["night/500","#66758f"],["night/700","#2a3b5f"],["night/750","#22345a"],["night/800","#213560"],["night/850","#1a2d55"],["night/900","#13244a"],["night/950","#0a1630"],["gold/100","#fff3cc"],["gold/200","#f0d595"],["gold/400","#ffc20e"],["gold/500","#ffb020"],["gold/600","#e89b00"],["gold/800","#6e4a08"],["gold/900","#45361b"],["gold/950","#3d2a00"],["red/300","#ff6b6b"],["red/700","#c62828"],["green/300","#4cc38a"],["green/700","#17784a"],["teal/50","#e3eef0"],["teal/200","#aadbe3"],["teal/800","#1f5560"],["teal/900","#1d3a40"],["violet/50","#ece6f3"],["violet/200","#d2c4ec"],["violet/800","#4e3a6e"],["violet/900","#362b49"],["alpha/white-a15","#ffffff",0.15],["alpha/white-a16","#ffffff",0.16],["alpha/white-a35","#ffffff",0.35],["alpha/white-a50","#ffffff",0.5],["alpha/navy-a40","#0b1f44",0.4],["alpha/navy-a35","#0b1f44",0.35],["alpha/black-a55","#000000",0.55]],"semantic":[{"name":"brand/brand","light":"blue/700","dark":"blue/400","css":"--brand","desc":"Màu thương hiệu: nút chính, nút gửi, chấm danh sách"},{"name":"brand/brand-hover","light":"blue/800","dark":"blue/300","css":"--brand-hover","desc":"Nút chính khi rê chuột"},{"name":"brand/brand-pressed","light":"blue/900","dark":"blue/500","css":"--brand-pressed","desc":"Nút chính khi nhấn"},{"name":"brand/brand-soft","light":"blue/100","dark":"blue/920","css":"--brand-soft","desc":"Bong bóng tin của người dùng"},{"name":"brand/brand-mark","light":"blue/700","dark":"blue/700","css":"--brand-mark","desc":"Nền dấu hiệu thương hiệu (avatar GeoAgent): Xanh lam KH&CN, giống nhau ở cả hai giao diện"},{"name":"brand/mark-glyph","light":"base/white","dark":"base/white","css":"--brand-mark-glyph","desc":"Dấu hiệu trắng trên nền brand-mark (avatar GeoAgent): giống nhau ở cả hai giao diện"},{"name":"brand/gold","light":"gold/400","dark":"gold/400","css":"--gold","desc":"Vàng Thổ (điểm nhấn 10%): tab đang chọn, chấm chưa đọc"},{"name":"brand/gold-ink","light":"gold/950","dark":"gold/950","css":"--gold-ink","desc":"Chữ trên nền vàng"},{"name":"sidebar/frame","light":"blue/850","dark":"night/900","css":"--frame","desc":"Nền sidebar và màn đăng nhập (tối hơn màu logo để logo không lẫn)"},{"name":"sidebar/frame-hover","light":"blue/800","dark":"night/850","css":"--frame-hover","desc":"Mục sidebar khi rê chuột"},{"name":"sidebar/frame-active","light":"base/white","dark":"blue/920","css":"--frame-active","desc":"Mục sidebar đang chọn (viên trắng)"},{"name":"sidebar/frame-sunken","light":"blue/900","dark":"night/950","css":"--frame-sunken","desc":"Ô tìm kiếm trên nền xanh"},{"name":"sidebar/frame-edge","light":"blue/400","dark":"night/500","css":"--frame-edge","desc":"Viền ô tìm kiếm, viền nút mở sidebar"},{"name":"sidebar/on-frame","light":"base/white","dark":"night/50","css":"--on-frame","desc":"Chữ chính trên nền xanh"},{"name":"sidebar/on-frame-muted","light":"blue/200","dark":"night/300","css":"--on-frame-muted","desc":"Chữ phụ trên nền xanh"},{"name":"sidebar/on-frame-muted-strong","light":"blue/100","dark":"night/50","css":"--on-frame-muted-strong","desc":"Chữ phụ khi rê chuột"},{"name":"sidebar/on-frame-active-muted","light":"slate/700","dark":"night/300","css":"--on-frame-active-muted","desc":"Chữ phụ trong mục đang chọn"},{"name":"sidebar/divider","light":"alpha/white-a15","dark":"alpha/white-a15","css":"--divider","desc":"Đường kẻ trên nền xanh"},{"name":"sidebar/on-frame-active","light":"blue/700","dark":"blue/400","css":"--on-frame-active","desc":"Chữ trên viên sáng của mục đang chọn (tên, chữ cái avatar)"},{"name":"sidebar/scrollbar","light":"alpha/white-a50","dark":"alpha/white-a50","css":"--scrollbar-frame","desc":"Thanh cuộn trên sidebar xanh"},{"name":"surface/surface","light":"base/white","dark":"night/900","css":"--surface","desc":"Nền trắng: header, thẻ, ô soạn tin, bóng bot"},{"name":"surface/surface-2","light":"slate/50","dark":"night/850","css":"--surface-2","desc":"Nền nút trung tính khi rê chuột"},{"name":"surface/raised","light":"base/white","dark":"night/800","css":"--surface-raised","desc":"Nền nổi trên thẻ (nút nổi cạnh đoạn đang chọn): trắng khi sáng, sáng hơn thẻ khi tối"},{"name":"surface/canvas","light":"slate/25","dark":"night/950","css":"--canvas","desc":"Nền vùng hội thoại"},{"name":"surface/panel","light":"slate/100","dark":"night/850","css":"--panel","desc":"Nút tròn trong ô soạn tin khi rê chuột"},{"name":"surface/panel-hover","light":"slate/250","dark":"night/800","css":"--panel-hover","desc":"Panel khi rê chuột"},{"name":"surface/panel-active","light":"slate/350","dark":"night/700","css":"--panel-active","desc":"Panel khi nhấn"},{"name":"surface/scrim","light":"alpha/navy-a40","dark":"alpha/black-a55","css":"--scrim","desc":"Lớp phủ sau ngăn kéo trên điện thoại"},{"name":"surface/scrollbar","light":"alpha/navy-a35","dark":"alpha/white-a35","css":"--scrollbar","desc":"Thanh cuộn trên nền sáng/tối"},{"name":"text/ink","light":"navy/900","dark":"night/50","css":"--ink","desc":"Chữ chính"},{"name":"text/ink-2","light":"slate/700","dark":"night/300","css":"--ink-2","desc":"Chữ phụ, icon trung tính, giờ gửi"},{"name":"text/link","light":"blue/700","dark":"blue/300","css":"--link","desc":"Chữ link trong tin nhắn (luôn kèm gạch chân)"},{"name":"text/on-brand","light":"base/white","dark":"night/950","css":"--on-brand","desc":"Chữ và icon trên nền thương hiệu (nút chính, nút gửi)"},{"name":"text/danger","light":"red/700","dark":"red/300","css":"--danger","desc":"Chữ báo lỗi (gửi thất bại, đăng nhập thất bại, mất mạng)"},{"name":"border/line","light":"slate/300","dark":"night/700","css":"--line","desc":"Viền nhạt: nút cuộn, đầu bảng"},{"name":"border/rule","light":"slate/200","dark":"night/750","css":"--rule","desc":"Đường kẻ: header, hàng bảng, phân cách"},{"name":"border/line-strong","light":"slate/500","dark":"night/500","css":"--line-strong","desc":"Viền điều khiển (ô soạn tin), 3,42:1 trên trắng"},{"name":"border/bubble-edge","light":"slate/400","dark":"night/700","css":"--bubble-edge","desc":"Viền bóng tin của bot"},{"name":"state/focus","light":"blue/600","dark":"blue/300","css":"--focus","desc":"Viền focus bàn phím"},{"name":"state/offline","light":"slate/500","dark":"night/500","css":"--status-offline","desc":"Chấm trạng thái trên avatar"},{"name":"state/success","light":"green/700","dark":"green/300","css":"--status-success","desc":"Trạng thái thành công (chỉ dùng cho thông báo trong app)"},{"name":"state/info","light":"blue/600","dark":"blue/350","css":"--status-info","desc":"Trạng thái thông tin (chỉ dùng cho thông báo trong app)"},{"name":"state/warning","light":"gold/600","dark":"gold/500","css":"--status-warning","desc":"Trạng thái cảnh báo: dùng cho icon, nền, viền; không dùng làm màu chữ trên nền trắng (tương phản thấp)"},{"name":"avatar/blue-bg","light":"blue/50","dark":"blue/920","css":"--avatar-blue-bg","desc":"Avatar sắc 1 (nền)"},{"name":"avatar/blue-fg","light":"blue/800","dark":"blue/200","css":"--avatar-blue-fg","desc":"Avatar sắc 1 (chữ)"},{"name":"avatar/amber-bg","light":"gold/100","dark":"gold/900","css":"--avatar-amber-bg","desc":"Avatar sắc 2 (nền)"},{"name":"avatar/amber-fg","light":"gold/800","dark":"gold/200","css":"--avatar-amber-fg","desc":"Avatar sắc 2 (chữ)"},{"name":"avatar/teal-bg","light":"teal/50","dark":"teal/900","css":"--avatar-teal-bg","desc":"Avatar sắc 3 (nền)"},{"name":"avatar/teal-fg","light":"teal/800","dark":"teal/200","css":"--avatar-teal-fg","desc":"Avatar sắc 3 (chữ)"},{"name":"avatar/violet-bg","light":"violet/50","dark":"violet/900","css":"--avatar-violet-bg","desc":"Avatar sắc 4 (nền)"},{"name":"avatar/violet-fg","light":"violet/800","dark":"violet/200","css":"--avatar-violet-fg","desc":"Avatar sắc 4 (chữ)"},{"name":"avatar/selected-bg","light":"blue/100","dark":"night/950","css":"--avatar-selected-bg","desc":"Avatar trong mục sidebar đang chọn"},{"name":"avatar/frame-bg","light":"alpha/white-a16","dark":"alpha/white-a16","css":"--avatar-frame-bg","desc":"Avatar trên sidebar xanh: trắng 16%"}],"component":[{"name":"focus/ring","alias":"state/focus","css":"--focus-ring","desc":"Viền focus bàn phím trên nền sáng"},{"name":"app/bg","alias":"surface/surface","css":"--app-bg","desc":"Nền ứng dụng"},{"name":"app/text","alias":"text/ink","css":"--app-text","desc":"Chữ mặc định của ứng dụng"},{"name":"sidebar/bg","alias":"sidebar/frame","css":"--sidebar-bg","desc":"Nền sidebar"},{"name":"sidebar/text","alias":"sidebar/on-frame","css":"--sidebar-text","desc":"Chữ chính trên sidebar"},{"name":"sidebar/text-muted","alias":"sidebar/on-frame-muted","css":"--sidebar-text-muted","desc":"Chữ phụ trên sidebar"},{"name":"sidebar/icon","alias":"sidebar/on-frame-muted","css":"--sidebar-icon","desc":"Icon trên sidebar"},{"name":"sidebar/item-bg-hover","alias":"sidebar/frame-hover","css":"--sidebar-item-bg-hover","desc":"Nền mục khi rê chuột"},{"name":"sidebar/item-bg-selected","alias":"sidebar/frame-active","css":"--sidebar-item-bg-selected","desc":"Nền mục đang chọn"},{"name":"sidebar/item-text","alias":"sidebar/on-frame","css":"--sidebar-item-text","desc":"Chữ tên phiên chat (đã đọc); sáng hơn nhãn bộ lọc"},{"name":"sidebar/item-text-selected","alias":"sidebar/on-frame-active","css":"--sidebar-item-text-selected","desc":"Chữ mục đang chọn"},{"name":"sidebar/divider","alias":"sidebar/divider","css":"--sidebar-divider","desc":"Đường kẻ trên sidebar"},{"name":"sidebar/focus-ring","alias":"sidebar/on-frame","css":"--sidebar-focus-ring","desc":"Viền focus trên sidebar"},{"name":"sidebar/unread-dot","alias":"brand/gold","css":"--sidebar-unread-dot","desc":"Chấm chưa đọc"},{"name":"sidebar/item-action-icon","alias":"sidebar/on-frame-muted","css":"--sidebar-item-action-icon","desc":"Icon nút tùy chọn (⋮) của phiên chat"},{"name":"sidebar/item-action-icon-selected","alias":"sidebar/on-frame-active-muted","css":"--sidebar-item-action-icon-selected","desc":"Icon nút tùy chọn trên phiên đang chọn"},{"name":"sidebar/item-action-bg-hover-selected","alias":"avatar/selected-bg","css":"--sidebar-item-action-bg-hover-selected","desc":"Nền nút tùy chọn khi rê chuột, trên phiên đang chọn"},{"name":"sidebar-expand/bg","alias":"sidebar/frame","css":"--sidebar-expand-bg","desc":"Nút mở danh sách nổi ở góc trái khi sidebar đã thu gọn (cùng màu sidebar)"},{"name":"sidebar-expand/bg-hover","alias":"sidebar/frame-hover","css":"--sidebar-expand-bg-hover","desc":"Nền nút mở khi rê chuột"},{"name":"sidebar-expand/border","alias":"sidebar/frame-edge","css":"--sidebar-expand-border","desc":"Viền nút mở: tách nút khỏi nền vùng hội thoại ở giao diện tối (3,85:1)"},{"name":"sidebar-expand/icon","alias":"sidebar/on-frame","css":"--sidebar-expand-icon","desc":"Icon nút mở"},{"name":"sidebar-expand/focus-ring","alias":"state/focus","css":"--sidebar-expand-focus-ring","desc":"Viền focus nút mở (nằm trên nền vùng hội thoại)"},{"name":"search/bg","alias":"sidebar/frame-sunken","css":"--search-bg","desc":"Nền ô tìm kiếm"},{"name":"search/border","alias":"sidebar/frame-edge","css":"--search-border","desc":"Viền ô tìm kiếm"},{"name":"search/border-focus","alias":"sidebar/on-frame","css":"--search-border-focus","desc":"Viền khi đang gõ"},{"name":"search/text","alias":"sidebar/on-frame","css":"--search-text","desc":"Chữ đang gõ"},{"name":"search/placeholder","alias":"sidebar/on-frame-muted","css":"--search-placeholder","desc":"Chữ gợi ý"},{"name":"chat/bg","alias":"surface/canvas","css":"--chat-bg","desc":"Nền vùng hội thoại và header kính mờ"},{"name":"chat/typing-dot","alias":"text/ink-2","css":"--chat-typing-dot","desc":"Chấm “đang trả lời”"},{"name":"chat/header-fade","alias":"surface/canvas","css":"--chat-header-fade","desc":"Dải mờ dần phía trên: tin nhắn cuộn lên nhạt dần rồi biến mất"},{"name":"chat/notice-text","alias":"text/ink-2","css":"--chat-notice-text","desc":"Dòng báo mất kết nối phía trên ô soạn tin"},{"name":"chat/notice-icon","alias":"text/danger","css":"--chat-notice-icon","desc":"Icon cảnh báo của dòng báo mất kết nối"},{"name":"chat/welcome-title","alias":"text/ink","css":"--chat-welcome-title","desc":"Lời chào ở màn chat mới (chưa có tin nhắn)"},{"name":"chat/welcome-text","alias":"text/ink-2","css":"--chat-welcome-text","desc":"Dòng phụ dưới lời chào ở màn chat mới"},{"name":"tooltip/bg","alias":"text/ink","css":"--tooltip-bg","desc":"Nền bong bóng gợi ý khi rê chuột/focus vào nút icon (đảo màu so với nền)"},{"name":"tooltip/text","alias":"surface/canvas","css":"--tooltip-text","desc":"Chữ trong bong bóng gợi ý"},{"name":"message-user/bg","alias":"brand/brand-soft","css":"--message-user-bg","desc":"Bong bóng tin người dùng"},{"name":"message-user/meta","alias":"text/ink-2","css":"--message-user-meta","desc":"Giờ gửi"},{"name":"message-user/error","alias":"text/danger","css":"--message-user-error","desc":"Tin chưa gửi được"},{"name":"message-bot/bg","alias":"surface/surface","css":"--message-bot-bg","desc":"Thẻ tin của bot"},{"name":"message-bot/border","alias":"border/bubble-edge","css":"--message-bot-border","desc":"Viền thẻ tin bot"},{"name":"message-bot/sender","alias":"text/ink","css":"--message-bot-sender","desc":"Tên người gửi"},{"name":"message-bot/meta","alias":"text/ink-2","css":"--message-bot-meta","desc":"Giờ gửi"},{"name":"content/text","alias":"text/ink","css":"--content-text","desc":"Chữ câu trả lời"},{"name":"content/strong","alias":"text/ink","css":"--content-strong","desc":"Chữ đậm"},{"name":"content/link","alias":"text/link","css":"--content-link","desc":"Link (luôn gạch chân)"},{"name":"content/bullet","alias":"brand/brand","css":"--content-bullet","desc":"Chấm đầu dòng"},{"name":"content/divider","alias":"border/rule","css":"--content-divider","desc":"Đường phân cách giữa các mục"},{"name":"table/head-text","alias":"text/ink-2","css":"--table-head-text","desc":"Đầu cột"},{"name":"table/head-border","alias":"border/line","css":"--table-head-border","desc":"Kẻ dưới đầu cột"},{"name":"table/row-border","alias":"border/rule","css":"--table-row-border","desc":"Kẻ giữa các hàng"},{"name":"table/cell-text","alias":"text/ink","css":"--table-cell-text","desc":"Ô dữ liệu"},{"name":"composer/bg","alias":"surface/surface","css":"--composer-bg","desc":"Nền ô soạn tin"},{"name":"composer/border","alias":"border/line-strong","css":"--composer-border","desc":"Viền ô soạn tin"},{"name":"composer/placeholder","alias":"text/ink-2","css":"--composer-placeholder","desc":"Chữ gợi ý"},{"name":"composer/icon","alias":"text/ink-2","css":"--composer-icon","desc":"Icon đính kèm, micro"},{"name":"composer/icon-hover","alias":"text/ink","css":"--composer-icon-hover","desc":"Icon khi rê chuột"},{"name":"composer/icon-bg-hover","alias":"surface/panel","css":"--composer-icon-bg-hover","desc":"Nền nút tròn khi rê chuột"},{"name":"composer/fade","alias":"surface/canvas","css":"--composer-fade","desc":"Dải mờ phía sau ô soạn tin"},{"name":"composer/send-bg","alias":"brand/brand","css":"--composer-send-bg","desc":"Nút gửi"},{"name":"composer/send-bg-hover","alias":"brand/brand-hover","css":"--composer-send-bg-hover","desc":"Nút gửi khi rê chuột"},{"name":"composer/send-icon","alias":"text/on-brand","css":"--composer-send-icon","desc":"Icon nút gửi"},{"name":"button-primary/bg","alias":"brand/brand","css":"--button-primary-bg","desc":"Nút chính"},{"name":"button-primary/bg-hover","alias":"brand/brand-hover","css":"--button-primary-bg-hover","desc":"Khi rê chuột"},{"name":"button-primary/bg-pressed","alias":"brand/brand-pressed","css":"--button-primary-bg-pressed","desc":"Khi nhấn"},{"name":"button-primary/label","alias":"text/on-brand","css":"--button-primary-label","desc":"Chữ và icon"},{"name":"button-secondary/border","alias":"border/line-strong","css":"--button-secondary-border","desc":"Viền nút phụ"},{"name":"button-secondary/text","alias":"text/ink","css":"--button-secondary-text","desc":"Chữ nút phụ"},{"name":"button-secondary/bg-hover","alias":"surface/surface-2","css":"--button-secondary-bg-hover","desc":"Nền khi rê chuột"},{"name":"icon-button/icon","alias":"text/ink-2","css":"--icon-button-icon","desc":"Icon"},{"name":"icon-button/icon-hover","alias":"text/ink","css":"--icon-button-icon-hover","desc":"Icon khi rê chuột"},{"name":"icon-button/bg-hover","alias":"surface/surface-2","css":"--icon-button-bg-hover","desc":"Nền khi rê chuột"},{"name":"scroll-button/bg","alias":"surface/surface","css":"--scroll-button-bg","desc":"Nền nút cuộn"},{"name":"scroll-button/border","alias":"border/line","css":"--scroll-button-border","desc":"Viền"},{"name":"scroll-button/icon","alias":"text/ink-2","css":"--scroll-button-icon","desc":"Icon"},{"name":"scroll-button/icon-hover","alias":"text/ink","css":"--scroll-button-icon-hover","desc":"Icon khi rê chuột"},{"name":"menu/bg","alias":"surface/surface","css":"--menu-bg","desc":"Nền bảng Cài đặt"},{"name":"menu/border","alias":"border/line","css":"--menu-border","desc":"Viền"},{"name":"menu/text","alias":"text/ink","css":"--menu-text","desc":"Chữ"},{"name":"menu/text-muted","alias":"text/ink-2","css":"--menu-text-muted","desc":"Chữ phụ, tiêu đề nhóm"},{"name":"menu/item-bg-hover","alias":"surface/surface-2","css":"--menu-item-bg-hover","desc":"Mục khi rê chuột"},{"name":"menu/accent","alias":"brand/brand","css":"--menu-accent","desc":"Ô chọn (radio)"},{"name":"login-card/bg","alias":"surface/surface","css":"--login-card-bg","desc":"Thẻ đăng nhập"},{"name":"login-card/text","alias":"text/ink","css":"--login-card-text","desc":"Chữ"},{"name":"login-card/text-muted","alias":"text/ink-2","css":"--login-card-text-muted","desc":"Chữ phụ"},{"name":"login-card/divider","alias":"border/rule","css":"--login-card-divider","desc":"Đường kẻ chân thẻ"},{"name":"login-card/error","alias":"text/danger","css":"--login-card-error","desc":"Thông báo đăng nhập thất bại"},{"name":"avatar/status","alias":"state/offline","css":"--avatar-status","desc":"Chấm trạng thái"},{"name":"avatar/status-ring","alias":"surface/surface","css":"--avatar-status-ring","desc":"Viền quanh chấm trạng thái"},{"name":"bot-avatar/bg","alias":"brand/brand-mark","css":"--bot-avatar-bg","desc":"Nền avatar trợ lý"},{"name":"bot-avatar/icon","alias":"brand/mark-glyph","css":"--bot-avatar-icon","desc":"Icon trợ lý (trắng, như nhau ở hai giao diện)"},{"name":"web-pane/bg","alias":"surface/surface","css":"--web-pane-bg","desc":"Khung web (máy tính)"},{"name":"web-pane/frame-bg","alias":"surface/surface-2","css":"--web-pane-frame-bg","desc":"Nền vùng trang nhúng"},{"name":"web-pane/border","alias":"border/rule","css":"--web-pane-border","desc":"Đường kẻ ngăn"},{"name":"web-pane/text","alias":"text/ink","css":"--web-pane-text","desc":"Chữ"},{"name":"web-pane/text-muted","alias":"text/ink-2","css":"--web-pane-text-muted","desc":"Chữ phụ"},{"name":"web-pane/card-bg","alias":"surface/surface","css":"--web-pane-card-bg","desc":"Thẻ tóm tắt"},{"name":"web-pane/card-border","alias":"border/line","css":"--web-pane-card-border","desc":"Viền thẻ tóm tắt"},{"name":"overlay/scrim","alias":"surface/scrim","css":"--overlay-scrim","desc":"Lớp phủ sau ngăn kéo"},{"name":"answer/meta","alias":"text/ink-2","css":"--answer-meta","desc":"Chân câu trả lời: lưu ý kiểm tra"},{"name":"answer/error","alias":"text/danger","css":"--answer-error","desc":"Chân câu trả lời: báo thao tác không thành công (sao chép lỗi)"},{"name":"reply-action/bg","alias":"surface/raised","css":"--reply-action-bg","desc":"Nút Hỏi GeoAgent cạnh đoạn đang chọn"},{"name":"reply-action/bg-hover","alias":"surface/panel-active","css":"--reply-action-bg-hover","desc":"Nền khi rê chuột"},{"name":"reply-action/border","alias":"border/line-strong","css":"--reply-action-border","desc":"Viền (đủ 3:1 để tách khỏi chữ phía sau ở cả hai giao diện)"},{"name":"reply-action/text","alias":"text/ink","css":"--reply-action-text","desc":"Chữ"},{"name":"reply-action/icon","alias":"text/ink-2","css":"--reply-action-icon","desc":"Icon"},{"name":"quote/bar","alias":"text/link","css":"--quote-bar","desc":"Vạch trái của đoạn trích (xanh, sáng hơn ở giao diện tối để đạt 3:1)"},{"name":"quote/bg","alias":"surface/surface-2","css":"--quote-bg","desc":"Nền đoạn trích trong ô soạn tin"},{"name":"quote/text","alias":"text/ink-2","css":"--quote-text","desc":"Chữ đoạn trích"},{"name":"quote/icon","alias":"text/ink-2","css":"--quote-icon","desc":"Icon trả lời / nút bỏ trích dẫn"},{"name":"quote/close-bg-hover","alias":"surface/panel-hover","css":"--quote-close-bg-hover","desc":"Nền nút bỏ trích dẫn khi rê chuột"},{"name":"attachment/bg","alias":"surface/surface-2","css":"--attachment-bg","desc":"Nền thẻ tệp/ảnh đính kèm (ô soạn tin và tin đã gửi)"},{"name":"attachment/border","alias":"border/line","css":"--attachment-border","desc":"Viền thẻ tệp/ảnh đính kèm"},{"name":"attachment/text","alias":"text/ink","css":"--attachment-text","desc":"Tên tệp đính kèm"},{"name":"attachment/meta","alias":"text/ink-2","css":"--attachment-meta","desc":"Loại/dung lượng tệp và icon tệp"},{"name":"attachment/remove-bg-hover","alias":"surface/panel-hover","css":"--attachment-remove-bg-hover","desc":"Nền nút bỏ tệp khi rê chuột"},{"name":"reply-swipe/bg","alias":"brand/brand-soft","css":"--reply-swipe-bg","desc":"Vòng tròn icon hiện ra khi vuốt tin để trả lời (hồng nhạt như bong bóng người dùng)"},{"name":"reply-swipe/icon","alias":"text/ink-2","css":"--reply-swipe-icon","desc":"Icon trả lời khi vuốt"}]};
+const TOKEN_DATA = {"primitives":[["base/white","#ffffff"],["blue/50","#eaf2fc"],["blue/100","#dce8f8"],["blue/200","#b8d1f2"],["blue/300","#7cc4ff"],["blue/350","#6aa9ff"],["blue/400","#4fa3ff"],["blue/500","#3d8fef"],["blue/600","#1c6ed6"],["blue/650","#1a5db5"],["blue/700","#0b4fa8"],["blue/800","#093f86"],["blue/850","#08397a"],["blue/900","#072f66"],["blue/920","#15315a"],["navy/900","#0b1f44"],["slate/25","#f7f9fc"],["slate/50","#f2f5f9"],["slate/100","#eef2f7"],["slate/200","#e6ebf2"],["slate/250","#e2e8f0"],["slate/300","#d5dce8"],["slate/350","#d0d9e6"],["slate/400","#c2ccda"],["slate/500","#8a95a8"],["slate/600","#7d889c"],["slate/700","#526079"],["night/50","#f2f6fc"],["night/300","#a9b6cc"],["night/500","#66758f"],["night/700","#2a3b5f"],["night/750","#22345a"],["night/800","#213560"],["night/850","#1a2d55"],["night/900","#13244a"],["night/950","#0a1630"],["gold/100","#fff3cc"],["gold/200","#f0d595"],["gold/400","#ffc20e"],["gold/500","#ffb020"],["gold/600","#e89b00"],["gold/800","#6e4a08"],["gold/900","#45361b"],["gold/950","#3d2a00"],["red/300","#ff6b6b"],["red/700","#c62828"],["green/300","#4cc38a"],["green/700","#17784a"],["teal/50","#e3eef0"],["teal/200","#aadbe3"],["teal/800","#1f5560"],["teal/900","#1d3a40"],["violet/50","#ece6f3"],["violet/200","#d2c4ec"],["violet/800","#4e3a6e"],["violet/900","#362b49"],["alpha/white-a15","#ffffff",0.15],["alpha/white-a16","#ffffff",0.16],["alpha/white-a35","#ffffff",0.35],["alpha/white-a50","#ffffff",0.5],["alpha/navy-a40","#0b1f44",0.4],["alpha/navy-a35","#0b1f44",0.35],["alpha/black-a55","#000000",0.55]],"semantic":[{"name":"brand/brand","light":"blue/700","dark":"blue/400","css":"--brand","desc":"Màu thương hiệu: nút chính, nút gửi, chấm danh sách"},{"name":"brand/brand-hover","light":"blue/800","dark":"blue/300","css":"--brand-hover","desc":"Nút chính khi rê chuột"},{"name":"brand/brand-pressed","light":"blue/900","dark":"blue/500","css":"--brand-pressed","desc":"Nút chính khi nhấn"},{"name":"brand/brand-soft","light":"blue/100","dark":"blue/920","css":"--brand-soft","desc":"Bong bóng tin của người dùng"},{"name":"brand/brand-mark","light":"blue/700","dark":"blue/700","css":"--brand-mark","desc":"Nền dấu hiệu thương hiệu (avatar GeoAgent): Xanh lam KH&CN, giống nhau ở cả hai giao diện"},{"name":"brand/mark-glyph","light":"base/white","dark":"base/white","css":"--brand-mark-glyph","desc":"Dấu hiệu trắng trên nền brand-mark (avatar GeoAgent): giống nhau ở cả hai giao diện"},{"name":"brand/gold","light":"gold/400","dark":"gold/400","css":"--gold","desc":"Vàng Thổ (điểm nhấn 10%): tab đang chọn, chấm chưa đọc"},{"name":"brand/gold-ink","light":"gold/950","dark":"gold/950","css":"--gold-ink","desc":"Chữ trên nền vàng"},{"name":"sidebar/frame","light":"blue/850","dark":"night/900","css":"--frame","desc":"Nền sidebar và màn đăng nhập (tối hơn màu logo để logo không lẫn)"},{"name":"sidebar/frame-hover","light":"blue/800","dark":"night/850","css":"--frame-hover","desc":"Mục sidebar khi rê chuột"},{"name":"sidebar/frame-active","light":"base/white","dark":"blue/920","css":"--frame-active","desc":"Mục sidebar đang chọn (viên trắng)"},{"name":"sidebar/frame-sunken","light":"blue/900","dark":"night/950","css":"--frame-sunken","desc":"Ô tìm kiếm trên nền xanh"},{"name":"sidebar/frame-edge","light":"blue/400","dark":"night/500","css":"--frame-edge","desc":"Viền ô tìm kiếm, viền nút mở sidebar"},{"name":"sidebar/on-frame","light":"base/white","dark":"night/50","css":"--on-frame","desc":"Chữ chính trên nền xanh"},{"name":"sidebar/on-frame-muted","light":"blue/200","dark":"night/300","css":"--on-frame-muted","desc":"Chữ phụ trên nền xanh"},{"name":"sidebar/on-frame-muted-strong","light":"blue/100","dark":"night/50","css":"--on-frame-muted-strong","desc":"Chữ phụ khi rê chuột"},{"name":"sidebar/on-frame-active-muted","light":"slate/700","dark":"night/300","css":"--on-frame-active-muted","desc":"Chữ phụ trong mục đang chọn"},{"name":"sidebar/divider","light":"alpha/white-a15","dark":"alpha/white-a15","css":"--divider","desc":"Đường kẻ trên nền xanh"},{"name":"sidebar/on-frame-active","light":"blue/700","dark":"blue/400","css":"--on-frame-active","desc":"Chữ trên viên sáng của mục đang chọn (tên, chữ cái avatar)"},{"name":"sidebar/scrollbar","light":"alpha/white-a50","dark":"alpha/white-a50","css":"--scrollbar-frame","desc":"Thanh cuộn trên sidebar xanh"},{"name":"surface/surface","light":"base/white","dark":"night/900","css":"--surface","desc":"Nền trắng: header, thẻ, ô soạn tin, bóng bot"},{"name":"surface/surface-2","light":"slate/50","dark":"night/850","css":"--surface-2","desc":"Nền nút trung tính khi rê chuột"},{"name":"surface/raised","light":"base/white","dark":"night/800","css":"--surface-raised","desc":"Nền nổi trên thẻ (nút nổi cạnh đoạn đang chọn): trắng khi sáng, sáng hơn thẻ khi tối"},{"name":"surface/canvas","light":"slate/25","dark":"night/950","css":"--canvas","desc":"Nền vùng hội thoại"},{"name":"surface/panel","light":"slate/100","dark":"night/850","css":"--panel","desc":"Nút tròn trong ô soạn tin khi rê chuột"},{"name":"surface/panel-hover","light":"slate/250","dark":"night/800","css":"--panel-hover","desc":"Panel khi rê chuột"},{"name":"surface/panel-active","light":"slate/350","dark":"night/700","css":"--panel-active","desc":"Panel khi nhấn"},{"name":"surface/scrim","light":"alpha/navy-a40","dark":"alpha/black-a55","css":"--scrim","desc":"Lớp phủ sau ngăn kéo trên điện thoại"},{"name":"surface/scrollbar","light":"alpha/navy-a35","dark":"alpha/white-a35","css":"--scrollbar","desc":"Thanh cuộn trên nền sáng/tối"},{"name":"text/ink","light":"navy/900","dark":"night/50","css":"--ink","desc":"Chữ chính"},{"name":"text/ink-2","light":"slate/700","dark":"night/300","css":"--ink-2","desc":"Chữ phụ, icon trung tính, giờ gửi"},{"name":"text/link","light":"blue/700","dark":"blue/300","css":"--link","desc":"Chữ link trong tin nhắn (luôn kèm gạch chân)"},{"name":"text/on-brand","light":"base/white","dark":"night/950","css":"--on-brand","desc":"Chữ và icon trên nền thương hiệu (nút chính, nút gửi)"},{"name":"text/danger","light":"red/700","dark":"red/300","css":"--danger","desc":"Chữ báo lỗi (gửi thất bại, đăng nhập thất bại, mất mạng)"},{"name":"border/line","light":"slate/300","dark":"night/700","css":"--line","desc":"Viền nhạt: nút cuộn, đầu bảng"},{"name":"border/rule","light":"slate/200","dark":"night/750","css":"--rule","desc":"Đường kẻ: header, hàng bảng, phân cách"},{"name":"border/line-strong","light":"slate/600","dark":"night/500","css":"--line-strong","desc":"Viền điều khiển (ô soạn tin, nút phụ, nút nổi): ≥3:1 trên nền trắng và nền vùng chat"},{"name":"border/bubble-edge","light":"slate/400","dark":"night/700","css":"--bubble-edge","desc":"Viền bóng tin của bot"},{"name":"state/focus","light":"blue/600","dark":"blue/300","css":"--focus","desc":"Viền focus bàn phím"},{"name":"state/offline","light":"slate/500","dark":"night/500","css":"--status-offline","desc":"Chấm trạng thái trên avatar"},{"name":"state/success","light":"green/700","dark":"green/300","css":"--status-success","desc":"Trạng thái thành công (chỉ dùng cho thông báo trong app)"},{"name":"state/info","light":"blue/600","dark":"blue/350","css":"--status-info","desc":"Trạng thái thông tin (chỉ dùng cho thông báo trong app)"},{"name":"state/warning","light":"gold/600","dark":"gold/500","css":"--status-warning","desc":"Trạng thái cảnh báo: dùng cho icon, nền, viền; không dùng làm màu chữ trên nền trắng (tương phản thấp)"},{"name":"avatar/blue-bg","light":"blue/50","dark":"blue/920","css":"--avatar-blue-bg","desc":"Avatar sắc 1 (nền)"},{"name":"avatar/blue-fg","light":"blue/800","dark":"blue/200","css":"--avatar-blue-fg","desc":"Avatar sắc 1 (chữ)"},{"name":"avatar/amber-bg","light":"gold/100","dark":"gold/900","css":"--avatar-amber-bg","desc":"Avatar sắc 2 (nền)"},{"name":"avatar/amber-fg","light":"gold/800","dark":"gold/200","css":"--avatar-amber-fg","desc":"Avatar sắc 2 (chữ)"},{"name":"avatar/teal-bg","light":"teal/50","dark":"teal/900","css":"--avatar-teal-bg","desc":"Avatar sắc 3 (nền)"},{"name":"avatar/teal-fg","light":"teal/800","dark":"teal/200","css":"--avatar-teal-fg","desc":"Avatar sắc 3 (chữ)"},{"name":"avatar/violet-bg","light":"violet/50","dark":"violet/900","css":"--avatar-violet-bg","desc":"Avatar sắc 4 (nền)"},{"name":"avatar/violet-fg","light":"violet/800","dark":"violet/200","css":"--avatar-violet-fg","desc":"Avatar sắc 4 (chữ)"},{"name":"avatar/selected-bg","light":"blue/100","dark":"night/950","css":"--avatar-selected-bg","desc":"Avatar trong mục sidebar đang chọn"},{"name":"avatar/frame-bg","light":"alpha/white-a16","dark":"alpha/white-a16","css":"--avatar-frame-bg","desc":"Avatar trên sidebar xanh: trắng 16%"}],"component":[{"name":"focus/ring","alias":"state/focus","css":"--focus-ring","desc":"Viền focus bàn phím trên nền sáng"},{"name":"app/bg","alias":"surface/surface","css":"--app-bg","desc":"Nền ứng dụng"},{"name":"app/text","alias":"text/ink","css":"--app-text","desc":"Chữ mặc định của ứng dụng"},{"name":"sidebar/bg","alias":"sidebar/frame","css":"--sidebar-bg","desc":"Nền sidebar"},{"name":"sidebar/text","alias":"sidebar/on-frame","css":"--sidebar-text","desc":"Chữ chính trên sidebar"},{"name":"sidebar/text-muted","alias":"sidebar/on-frame-muted","css":"--sidebar-text-muted","desc":"Chữ phụ trên sidebar"},{"name":"sidebar/icon","alias":"sidebar/on-frame-muted","css":"--sidebar-icon","desc":"Icon trên sidebar"},{"name":"sidebar/item-bg-hover","alias":"sidebar/frame-hover","css":"--sidebar-item-bg-hover","desc":"Nền mục khi rê chuột"},{"name":"sidebar/item-bg-selected","alias":"sidebar/frame-active","css":"--sidebar-item-bg-selected","desc":"Nền mục đang chọn"},{"name":"sidebar/item-text","alias":"sidebar/on-frame","css":"--sidebar-item-text","desc":"Chữ tên phiên chat (đã đọc); sáng hơn nhãn bộ lọc"},{"name":"sidebar/item-text-selected","alias":"sidebar/on-frame-active","css":"--sidebar-item-text-selected","desc":"Chữ mục đang chọn"},{"name":"sidebar/divider","alias":"sidebar/divider","css":"--sidebar-divider","desc":"Đường kẻ trên sidebar"},{"name":"sidebar/focus-ring","alias":"sidebar/on-frame","css":"--sidebar-focus-ring","desc":"Viền focus trên sidebar"},{"name":"sidebar/unread-dot","alias":"brand/gold","css":"--sidebar-unread-dot","desc":"Chấm chưa đọc"},{"name":"sidebar/item-action-icon","alias":"sidebar/on-frame-muted","css":"--sidebar-item-action-icon","desc":"Icon nút tùy chọn (⋮) của phiên chat"},{"name":"sidebar/item-action-icon-selected","alias":"sidebar/on-frame-active-muted","css":"--sidebar-item-action-icon-selected","desc":"Icon nút tùy chọn trên phiên đang chọn"},{"name":"sidebar/item-action-bg-hover-selected","alias":"avatar/selected-bg","css":"--sidebar-item-action-bg-hover-selected","desc":"Nền nút tùy chọn khi rê chuột, trên phiên đang chọn"},{"name":"sidebar-expand/bg","alias":"sidebar/frame","css":"--sidebar-expand-bg","desc":"Nút mở danh sách nổi ở góc trái khi sidebar đã thu gọn (cùng màu sidebar)"},{"name":"sidebar-expand/bg-hover","alias":"sidebar/frame-hover","css":"--sidebar-expand-bg-hover","desc":"Nền nút mở khi rê chuột"},{"name":"sidebar-expand/border","alias":"sidebar/frame-edge","css":"--sidebar-expand-border","desc":"Viền nút mở: tách nút khỏi nền vùng hội thoại ở giao diện tối (3,85:1)"},{"name":"sidebar-expand/icon","alias":"sidebar/on-frame","css":"--sidebar-expand-icon","desc":"Icon nút mở"},{"name":"sidebar-expand/focus-ring","alias":"state/focus","css":"--sidebar-expand-focus-ring","desc":"Viền focus nút mở (nằm trên nền vùng hội thoại)"},{"name":"search/bg","alias":"sidebar/frame-sunken","css":"--search-bg","desc":"Nền ô tìm kiếm"},{"name":"search/border","alias":"sidebar/frame-edge","css":"--search-border","desc":"Viền ô tìm kiếm"},{"name":"search/border-focus","alias":"sidebar/on-frame","css":"--search-border-focus","desc":"Viền khi đang gõ"},{"name":"search/text","alias":"sidebar/on-frame","css":"--search-text","desc":"Chữ đang gõ"},{"name":"search/placeholder","alias":"sidebar/on-frame-muted","css":"--search-placeholder","desc":"Chữ gợi ý"},{"name":"chat/bg","alias":"surface/canvas","css":"--chat-bg","desc":"Nền vùng hội thoại và header kính mờ"},{"name":"chat/typing-dot","alias":"text/ink-2","css":"--chat-typing-dot","desc":"Chấm “đang trả lời”"},{"name":"chat/header-fade","alias":"surface/canvas","css":"--chat-header-fade","desc":"Dải mờ dần phía trên: tin nhắn cuộn lên nhạt dần rồi biến mất"},{"name":"chat/notice-text","alias":"text/ink-2","css":"--chat-notice-text","desc":"Dòng báo mất kết nối phía trên ô soạn tin"},{"name":"chat/notice-icon","alias":"text/danger","css":"--chat-notice-icon","desc":"Icon cảnh báo của dòng báo mất kết nối"},{"name":"chat/welcome-title","alias":"text/ink","css":"--chat-welcome-title","desc":"Lời chào ở màn chat mới (chưa có tin nhắn)"},{"name":"chat/welcome-text","alias":"text/ink-2","css":"--chat-welcome-text","desc":"Dòng phụ dưới lời chào ở màn chat mới"},{"name":"tooltip/bg","alias":"text/ink","css":"--tooltip-bg","desc":"Nền bong bóng gợi ý khi rê chuột/focus vào nút icon (đảo màu so với nền)"},{"name":"tooltip/text","alias":"surface/canvas","css":"--tooltip-text","desc":"Chữ trong bong bóng gợi ý"},{"name":"message-user/bg","alias":"brand/brand-soft","css":"--message-user-bg","desc":"Bong bóng tin người dùng"},{"name":"message-user/meta","alias":"text/ink-2","css":"--message-user-meta","desc":"Giờ gửi"},{"name":"message-user/error","alias":"text/danger","css":"--message-user-error","desc":"Tin chưa gửi được"},{"name":"message-bot/bg","alias":"surface/surface","css":"--message-bot-bg","desc":"Thẻ tin của bot"},{"name":"message-bot/border","alias":"border/bubble-edge","css":"--message-bot-border","desc":"Viền thẻ tin bot"},{"name":"message-bot/sender","alias":"text/ink","css":"--message-bot-sender","desc":"Tên người gửi"},{"name":"message-bot/meta","alias":"text/ink-2","css":"--message-bot-meta","desc":"Giờ gửi"},{"name":"content/text","alias":"text/ink","css":"--content-text","desc":"Chữ câu trả lời"},{"name":"content/strong","alias":"text/ink","css":"--content-strong","desc":"Chữ đậm"},{"name":"content/link","alias":"text/link","css":"--content-link","desc":"Link (luôn gạch chân)"},{"name":"content/bullet","alias":"brand/brand","css":"--content-bullet","desc":"Chấm đầu dòng"},{"name":"content/divider","alias":"border/rule","css":"--content-divider","desc":"Đường phân cách giữa các mục"},{"name":"table/head-text","alias":"text/ink-2","css":"--table-head-text","desc":"Đầu cột"},{"name":"table/head-border","alias":"border/line","css":"--table-head-border","desc":"Kẻ dưới đầu cột"},{"name":"table/row-border","alias":"border/rule","css":"--table-row-border","desc":"Kẻ giữa các hàng"},{"name":"table/cell-text","alias":"text/ink","css":"--table-cell-text","desc":"Ô dữ liệu"},{"name":"composer/bg","alias":"surface/surface","css":"--composer-bg","desc":"Nền ô soạn tin"},{"name":"composer/border","alias":"border/line-strong","css":"--composer-border","desc":"Viền ô soạn tin"},{"name":"composer/placeholder","alias":"text/ink-2","css":"--composer-placeholder","desc":"Chữ gợi ý"},{"name":"composer/icon","alias":"text/ink-2","css":"--composer-icon","desc":"Icon đính kèm, micro"},{"name":"composer/icon-hover","alias":"text/ink","css":"--composer-icon-hover","desc":"Icon khi rê chuột"},{"name":"composer/icon-bg-hover","alias":"surface/panel","css":"--composer-icon-bg-hover","desc":"Nền nút tròn khi rê chuột"},{"name":"composer/fade","alias":"surface/canvas","css":"--composer-fade","desc":"Dải mờ phía sau ô soạn tin"},{"name":"composer/send-bg","alias":"brand/brand","css":"--composer-send-bg","desc":"Nút gửi"},{"name":"composer/send-bg-hover","alias":"brand/brand-hover","css":"--composer-send-bg-hover","desc":"Nút gửi khi rê chuột"},{"name":"composer/send-icon","alias":"text/on-brand","css":"--composer-send-icon","desc":"Icon nút gửi"},{"name":"button-primary/bg","alias":"brand/brand","css":"--button-primary-bg","desc":"Nút chính"},{"name":"button-primary/bg-hover","alias":"brand/brand-hover","css":"--button-primary-bg-hover","desc":"Khi rê chuột"},{"name":"button-primary/bg-pressed","alias":"brand/brand-pressed","css":"--button-primary-bg-pressed","desc":"Khi nhấn"},{"name":"button-primary/label","alias":"text/on-brand","css":"--button-primary-label","desc":"Chữ và icon"},{"name":"button-secondary/border","alias":"border/line-strong","css":"--button-secondary-border","desc":"Viền nút phụ"},{"name":"button-secondary/text","alias":"text/ink","css":"--button-secondary-text","desc":"Chữ nút phụ"},{"name":"button-secondary/bg-hover","alias":"surface/surface-2","css":"--button-secondary-bg-hover","desc":"Nền khi rê chuột"},{"name":"icon-button/icon","alias":"text/ink-2","css":"--icon-button-icon","desc":"Icon"},{"name":"icon-button/icon-hover","alias":"text/ink","css":"--icon-button-icon-hover","desc":"Icon khi rê chuột"},{"name":"icon-button/bg-hover","alias":"surface/surface-2","css":"--icon-button-bg-hover","desc":"Nền khi rê chuột"},{"name":"scroll-button/bg","alias":"surface/surface","css":"--scroll-button-bg","desc":"Nền nút cuộn"},{"name":"scroll-button/border","alias":"border/line-strong","css":"--scroll-button-border","desc":"Viền nút cuộn: đủ 3:1 để thấy mép nút nổi trên nội dung"},{"name":"scroll-button/icon","alias":"text/ink-2","css":"--scroll-button-icon","desc":"Icon"},{"name":"scroll-button/icon-hover","alias":"text/ink","css":"--scroll-button-icon-hover","desc":"Icon khi rê chuột"},{"name":"menu/bg","alias":"surface/surface","css":"--menu-bg","desc":"Nền bảng Cài đặt"},{"name":"menu/border","alias":"border/line","css":"--menu-border","desc":"Viền"},{"name":"menu/text","alias":"text/ink","css":"--menu-text","desc":"Chữ"},{"name":"menu/text-muted","alias":"text/ink-2","css":"--menu-text-muted","desc":"Chữ phụ, tiêu đề nhóm"},{"name":"menu/item-bg-hover","alias":"surface/surface-2","css":"--menu-item-bg-hover","desc":"Mục khi rê chuột"},{"name":"menu/accent","alias":"brand/brand","css":"--menu-accent","desc":"Ô chọn (radio)"},{"name":"login-card/bg","alias":"surface/surface","css":"--login-card-bg","desc":"Thẻ đăng nhập"},{"name":"login-card/text","alias":"text/ink","css":"--login-card-text","desc":"Chữ"},{"name":"login-card/text-muted","alias":"text/ink-2","css":"--login-card-text-muted","desc":"Chữ phụ"},{"name":"login-card/divider","alias":"border/rule","css":"--login-card-divider","desc":"Đường kẻ chân thẻ"},{"name":"login-card/error","alias":"text/danger","css":"--login-card-error","desc":"Thông báo đăng nhập thất bại"},{"name":"avatar/status","alias":"state/offline","css":"--avatar-status","desc":"Chấm trạng thái"},{"name":"avatar/status-ring","alias":"surface/surface","css":"--avatar-status-ring","desc":"Viền quanh chấm trạng thái"},{"name":"bot-avatar/bg","alias":"brand/brand-mark","css":"--bot-avatar-bg","desc":"Nền avatar trợ lý"},{"name":"bot-avatar/icon","alias":"brand/mark-glyph","css":"--bot-avatar-icon","desc":"Icon trợ lý (trắng, như nhau ở hai giao diện)"},{"name":"web-pane/bg","alias":"surface/surface","css":"--web-pane-bg","desc":"Khung web (máy tính)"},{"name":"web-pane/frame-bg","alias":"surface/surface-2","css":"--web-pane-frame-bg","desc":"Nền vùng trang nhúng"},{"name":"web-pane/border","alias":"border/rule","css":"--web-pane-border","desc":"Đường kẻ ngăn"},{"name":"web-pane/text","alias":"text/ink","css":"--web-pane-text","desc":"Chữ"},{"name":"web-pane/text-muted","alias":"text/ink-2","css":"--web-pane-text-muted","desc":"Chữ phụ"},{"name":"web-pane/card-bg","alias":"surface/surface","css":"--web-pane-card-bg","desc":"Thẻ tóm tắt"},{"name":"web-pane/card-border","alias":"border/line","css":"--web-pane-card-border","desc":"Viền thẻ tóm tắt"},{"name":"overlay/scrim","alias":"surface/scrim","css":"--overlay-scrim","desc":"Lớp phủ sau ngăn kéo"},{"name":"answer/meta","alias":"text/ink-2","css":"--answer-meta","desc":"Chân câu trả lời: lưu ý kiểm tra"},{"name":"answer/error","alias":"text/danger","css":"--answer-error","desc":"Chân câu trả lời: báo thao tác không thành công (sao chép lỗi)"},{"name":"reply-action/bg","alias":"surface/raised","css":"--reply-action-bg","desc":"Nút Hỏi GeoAgent cạnh đoạn đang chọn"},{"name":"reply-action/bg-hover","alias":"surface/panel-active","css":"--reply-action-bg-hover","desc":"Nền khi rê chuột"},{"name":"reply-action/border","alias":"border/line-strong","css":"--reply-action-border","desc":"Viền (đủ 3:1 để tách khỏi chữ phía sau ở cả hai giao diện)"},{"name":"reply-action/text","alias":"text/ink","css":"--reply-action-text","desc":"Chữ"},{"name":"reply-action/icon","alias":"text/ink-2","css":"--reply-action-icon","desc":"Icon"},{"name":"quote/bar","alias":"text/link","css":"--quote-bar","desc":"Vạch trái của đoạn trích (xanh, sáng hơn ở giao diện tối để đạt 3:1)"},{"name":"quote/bg","alias":"surface/surface-2","css":"--quote-bg","desc":"Nền đoạn trích trong ô soạn tin"},{"name":"quote/text","alias":"text/ink-2","css":"--quote-text","desc":"Chữ đoạn trích"},{"name":"quote/icon","alias":"text/ink-2","css":"--quote-icon","desc":"Icon trả lời / nút bỏ trích dẫn"},{"name":"quote/close-bg-hover","alias":"surface/panel-hover","css":"--quote-close-bg-hover","desc":"Nền nút bỏ trích dẫn khi rê chuột"},{"name":"attachment/bg","alias":"surface/surface-2","css":"--attachment-bg","desc":"Nền thẻ tệp/ảnh đính kèm (ô soạn tin và tin đã gửi)"},{"name":"attachment/border","alias":"border/line","css":"--attachment-border","desc":"Viền thẻ tệp/ảnh đính kèm"},{"name":"attachment/text","alias":"text/ink","css":"--attachment-text","desc":"Tên tệp đính kèm"},{"name":"attachment/meta","alias":"text/ink-2","css":"--attachment-meta","desc":"Loại/dung lượng tệp và icon tệp"},{"name":"attachment/remove-bg-hover","alias":"surface/panel-hover","css":"--attachment-remove-bg-hover","desc":"Nền nút bỏ tệp khi rê chuột"},{"name":"reply-swipe/bg","alias":"brand/brand-soft","css":"--reply-swipe-bg","desc":"Vòng tròn icon hiện ra khi vuốt tin để trả lời (xanh nhạt như bong bóng người dùng)"},{"name":"reply-swipe/icon","alias":"text/ink-2","css":"--reply-swipe-icon","desc":"Icon trả lời khi vuốt"}],"radius":[["lg",8,"rounded-lg: nút icon, chọn ngôn ngữ"],["xl",12,"rounded-xl: nút chính"],["2xl",16,"rounded-2xl: thẻ đăng nhập, mục sidebar"],["bubble",20,"Bong bóng tin"],["bubble-tip",6,"Góc nhọn của bong bóng (phía người gửi)"],["composer",28,"Ô soạn tin"]]};
 // </token-data>
 // Bảng token sinh từ tokens/geoagent.tokens.json (npm run tokens). Bản tối: SEMANTIC_DARK.
 const PRIMITIVES = TOKEN_DATA.primitives; // [tên, hex, alpha?]
@@ -1411,7 +1412,7 @@ async function tiers(root, V, vars, paint, T) {
   const grp = AL("VERTICAL", { name: "Group primitives", itemSpacing: 16 });
   colorSec.insertChild(1, grp); grp.layoutSizingHorizontal = "FILL";
   grp.appendChild(T("Tầng 1 · Global (mã màu gốc)", 16, 24, "Semi Bold"));
-  const note = T("Chỉ tầng này chứa mã màu. Tầng 2 · Alias trỏ về đây và có bản Light/Dark; tầng 3 · Component (bộ biến GeoAgent / Component) trỏ về Alias, và code component dùng tầng 3. Làm dự án khác: nhân bản file, sửa mã màu ở tầng 1 (ví dụ red/700 là màu thương hiệu), mọi màn hình tự đổi theo. Global bị ẩn khỏi bộ chọn màu để không gắn nhầm.", 14, 22, "Regular", "text/ink-2");
+  const note = T("Chỉ tầng này chứa mã màu. Tầng 2 · Alias trỏ về đây và có bản Light/Dark; tầng 3 · Component (bộ biến GeoAgent / Component) trỏ về Alias, và code component dùng tầng 3. Làm dự án khác: nhân bản file, sửa mã màu ở tầng 1 (ví dụ blue/700 là màu thương hiệu), mọi màn hình tự đổi theo. Global bị ẩn khỏi bộ chọn màu để không gắn nhầm.", 14, 22, "Regular", "text/ink-2");
   grp.appendChild(note); note.textAutoResize = "HEIGHT"; note.resize(880, note.height);
   const families = [];
   for (const [name] of PRIMITIVES) { const f = name.split("/")[0]; if (families.indexOf(f) < 0) families.push(f); }
@@ -1439,6 +1440,120 @@ async function tiers(root, V, vars, paint, T) {
   colorSec.insertChild(2, t2);
 }
 
+// ---------- Lệnh "Đồng bộ biến (Sáng + Tối)" ----------
+// Chạy được trên file trống: tạo hoặc cập nhật đủ bộ biến theo tokens/geoagent.tokens.json, không cần khung "GeoAgent DS".
+//   GeoAgent / Global    mode Value         mã màu gốc (ẩn khỏi bộ chọn màu)
+//   GeoAgent / Alias     mode Light + Dark  màu vai trò, mỗi mode trỏ về một màu gốc (giống light-dark() trong code)
+//   GeoAgent / Component mode Value         bộ phận component, trỏ về Alias: đổi mode Alias trên khung là đổi theo
+//   GeoAgent / Size      mode Value         bo góc (radius/*)
+// Gói Figma không cho thêm mode Dark: tạo thêm GeoAgent / Alias Dark + Component Dark (cùng tên biến, chỉ bản tối).
+const SIZE_COL = "GeoAgent / Size";
+const scopesForAlias = (name) => /on-frame-active$|(^text\/)|-fg$|ink/.test(name) ? ["TEXT_FILL"]
+  : /(^border\/)|divider|edge|focus/.test(name) ? ["STROKE_COLOR"]
+  : ["FRAME_FILL", "SHAPE_FILL"];
+const scopesForComponent = (name) => {
+  const part = name.split("/")[1];
+  return /(^|-)bg(-|$)|tile$|scrim|fade|dot|indicator/.test(part) ? ["FRAME_FILL", "SHAPE_FILL"]
+    : /(border|divider|ring)/.test(part) ? ["STROKE_COLOR"]
+    : ["TEXT_FILL", "SHAPE_FILL"];
+};
+
+async function syncVariables() {
+  const out = [];
+  const cols = await figma.variables.getLocalVariableCollectionsAsync();
+  const all = await figma.variables.getLocalVariablesAsync();
+  const ensure = (tier, firstMode) => {
+    let c = findCol(cols, tier, true);
+    if (!c) { c = figma.variables.createVariableCollection(COL[tier].name); out.push("+ bộ " + COL[tier].name); }
+    if (c.modes[0].name !== firstMode) c.renameMode(c.modes[0].modeId, firstMode);
+    return c;
+  };
+  const inCol = (c) => Object.fromEntries(all.filter((v) => v.variableCollectionId === c.id).map((v) => [v.name, v]));
+  const upsert = (map, name, col, type) => {
+    let v = map[name];
+    if (!v) { v = figma.variables.createVariable(name, col, type); map[name] = v; }
+    return v;
+  };
+  const prune = (map, keep, label) => {
+    const stale = Object.keys(map).filter((n) => !keep.has(n));
+    for (const n of stale) { map[n].remove(); delete map[n]; }
+    if (stale.length) out.push("- " + stale.length + " biến " + label + " cũ (" + stale.join(", ") + ")");
+  };
+
+  // Tầng 1 · Global
+  const prim = ensure("global", "Value"), pm = prim.modes[0].modeId, P = inCol(prim);
+  for (const [name, hex, a] of PRIMITIVES) {
+    const v = upsert(P, name, prim, "COLOR");
+    v.setValueForMode(pm, rgbOf(hex, a));
+    v.scopes = [];
+    v.description = "Tầng 1 (primitive): chỉ sửa ở đây khi đổi màu cho dự án khác.";
+    v.setVariableCodeSyntax("WEB", "var(--" + name.replace("/", "-") + ")");
+  }
+
+  // Tầng 2 · Alias: Light + Dark
+  const sem = ensure("alias", "Light"), lm = sem.modes[0].modeId, A = inCol(sem);
+  let dark = sem.modes.find((m) => m.name === "Dark");
+  if (!dark) {
+    try { sem.addMode("Dark"); dark = sem.modes.find((m) => m.name === "Dark"); out.push("+ mode Dark"); }
+    catch (e) { DARK_STATUS.error = e && e.message ? e.message : String(e); }
+  }
+  for (const info of TOKEN_DATA.semantic) {
+    const v = upsert(A, info.name, sem, "COLOR");
+    v.setValueForMode(lm, { type: "VARIABLE_ALIAS", id: P[info.light].id });
+    if (dark) v.setValueForMode(dark.modeId, { type: "VARIABLE_ALIAS", id: P[info.dark].id });
+    v.scopes = scopesForAlias(info.name);
+    v.description = info.desc;
+    v.setVariableCodeSyntax("WEB", "var(" + info.css + ")");
+  }
+
+  // Tầng 3 · Component
+  const comp = ensure("component", "Value"), cm = comp.modes[0].modeId, C = inCol(comp);
+  for (const info of TOKEN_DATA.component || []) {
+    if (!A[info.alias]) continue;
+    const v = upsert(C, info.name, comp, "COLOR");
+    v.setValueForMode(cm, { type: "VARIABLE_ALIAS", id: A[info.alias].id });
+    v.scopes = scopesForComponent(info.name);
+    v.description = info.desc + " · trỏ về " + info.alias;
+    v.setVariableCodeSyntax("WEB", "var(" + info.css + ")");
+  }
+
+  // Xóa biến đã bỏ khỏi file token: Component trước (đang trỏ về Alias), rồi Alias, rồi Global
+  prune(C, new Set((TOKEN_DATA.component || []).map((x) => x.name)), "Component");
+  prune(A, new Set(TOKEN_DATA.semantic.map((x) => x.name)), "Alias");
+  prune(P, new Set(PRIMITIVES.map(([n]) => n)), "Global");
+
+  // Bo góc
+  let size = cols.find((c) => c.name === SIZE_COL);
+  if (!size) { size = figma.variables.createVariableCollection(SIZE_COL); size.renameMode(size.modes[0].modeId, "Value"); out.push("+ bộ " + SIZE_COL); }
+  const zm = size.modes[0].modeId, Z = inCol(size);
+  if (Z["radius/sm"] && !Z["radius/bubble-tip"]) { Z["radius/sm"].name = "radius/bubble-tip"; Z["radius/bubble-tip"] = Z["radius/sm"]; delete Z["radius/sm"]; }
+  const radii = [...(TOKEN_DATA.radius || []), ["full", 9999, "rounded-full"]];
+  for (const [k, px, desc] of radii) {
+    const v = upsert(Z, "radius/" + k, size, "FLOAT");
+    v.setValueForMode(zm, px);
+    v.scopes = ["CORNER_RADIUS"];
+    v.description = desc;
+    v.setVariableCodeSyntax("WEB", k === "full" ? "9999px" : "var(--radius-" + k + ")");
+  }
+
+  // Không thêm được mode Dark (gói Figma giới hạn số mode): dựng hai bộ bản tối riêng
+  if (!dark) await syncDarkCollections();
+
+  const darkCount = TOKEN_DATA.semantic.filter((x) => x.dark !== x.light).length;
+  out.unshift(
+    "Đồng bộ biến xong theo tokens/geoagent.tokens.json:",
+    "• " + COL.global.name + ": " + PRIMITIVES.length + " màu gốc",
+    "• " + COL.alias.name + ": " + TOKEN_DATA.semantic.length + " màu vai trò · " +
+      (dark ? "mode Light + Dark (" + darkCount + " màu khác nhau giữa hai mode)" : "chỉ mode Light"),
+    "• " + COL.component.name + ": " + (TOKEN_DATA.component || []).length + " biến, trỏ về Alias nên đổi theo mode Light/Dark của Alias",
+    "• " + SIZE_COL + ": " + radii.length + " bo góc",
+    dark ? "Đổi giao diện: chọn khung → Appearance → mode của " + COL.alias.name + " (Light / Dark)."
+      : "Gói Figma không cho thêm mode (" + DARK_STATUS.error + "): đã tạo " + DARK_COL.alias + " + " + DARK_COL.component + " cho bản tối.",
+    ""
+  );
+  return out.join("\n");
+}
+
 // ---------- Tự kiểm tra ----------
 // ---------- Bản tối của cả design system, cùng trang ----------
 // Gói Figma chỉ cho 1 mode mỗi bộ biến, nên không chuyển Light/Dark bằng mode được. Thay vào đó:
@@ -1451,8 +1566,9 @@ async function tiers(root, V, vars, paint, T) {
 const DARK_FRAME = "GeoAgent DS · Dark";
 const DARK_COL = { alias: "GeoAgent / Alias Dark", component: "GeoAgent / Component Dark" };
 
-async function buildDarkCopy(page, root) {
-  // 1. Bộ biến tối
+// Hai bộ biến bản tối (Alias Dark, Component Dark), cùng tên biến với bản sáng. Dùng cho khung bản tối,
+// và thay cho mode Dark khi gói Figma không cho thêm mode.
+async function syncDarkCollections() {
   const cols = await figma.variables.getLocalVariableCollectionsAsync();
   const all = await figma.variables.getLocalVariablesAsync();
   const inCol = (c) => (c ? Object.fromEntries(all.filter((v) => v.variableCollectionId === c.id).map((v) => [v.name, v])) : {});
@@ -1492,6 +1608,12 @@ async function buildDarkCopy(page, root) {
   const keepA = new Set(TOKEN_DATA.semantic.map((s) => s.name)), keepC = new Set((TOKEN_DATA.component || []).map((c) => c.name));
   for (const [n, v] of Object.entries(AD)) if (!keepA.has(n)) { v.remove(); delete AD[n]; }
   for (const [n, v] of Object.entries(CD)) if (!keepC.has(n)) { v.remove(); delete CD[n]; }
+  return { A, C, AD, CD, darkColor };
+}
+
+async function buildDarkCopy(page, root) {
+  // 1. Bộ biến tối
+  const { A, C, AD, CD, darkColor } = await syncDarkCollections();
   // Biến sáng (id) → biến tối cùng tên + màu tối
   const swap = {};
   for (const [n, v] of Object.entries(A)) if (AD[n]) swap[v.id] = { v: AD[n], c: darkColor[n] };
@@ -1848,6 +1970,10 @@ const showReport = (text, tokens) => {
   figma.ui.onmessage = (m) => { if (m === "close") figma.closePlugin(); };
 };
 
-main()
+if (figma.command === "variables") {
+  syncVariables()
+    .then(async (text) => showReport(text, await exportTokens()))
+    .catch((e) => showReport("Lỗi: " + (e && e.message ? e.message : e)));
+} else main()
   .then((r) => showReport(r.report, r.tokens))
   .catch((e) => showReport("Lỗi: " + (e && e.message ? e.message : e) + "\n\nĐã làm: " + (log.join(" · ") || "chưa có")));

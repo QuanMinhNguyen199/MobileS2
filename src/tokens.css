@@ -27,6 +27,7 @@
   --slate-350: #d0d9e6;
   --slate-400: #c2ccda;
   --slate-500: #8a95a8;
+  --slate-600: #7d889c;
   --slate-700: #526079;
   --night-50: #f2f6fc;
   --night-300: #a9b6cc;
@@ -102,7 +103,7 @@
   --danger: var(--red-700); /* Chữ báo lỗi (gửi thất bại, đăng nhập thất bại, mất mạng) */
   --line: var(--slate-300); /* Viền nhạt: nút cuộn, đầu bảng */
   --rule: var(--slate-200); /* Đường kẻ: header, hàng bảng, phân cách */
-  --line-strong: var(--slate-500); /* Viền điều khiển (ô soạn tin), 3,42:1 trên trắng */
+  --line-strong: var(--slate-600); /* Viền điều khiển (ô soạn tin, nút phụ, nút nổi): ≥3:1 trên nền trắng và nền vùng chat */
   --bubble-edge: var(--slate-400); /* Viền bóng tin của bot */
   --focus: var(--blue-600); /* Viền focus bàn phím */
   --status-offline: var(--slate-500); /* Chấm trạng thái trên avatar */
@@ -201,7 +202,7 @@
     --danger: light-dark(var(--red-700), var(--red-300));
     --line: light-dark(var(--slate-300), var(--night-700));
     --rule: light-dark(var(--slate-200), var(--night-750));
-    --line-strong: light-dark(var(--slate-500), var(--night-500));
+    --line-strong: light-dark(var(--slate-600), var(--night-500));
     --bubble-edge: light-dark(var(--slate-400), var(--night-700));
     --focus: light-dark(var(--blue-600), var(--blue-300));
     --status-offline: light-dark(var(--slate-500), var(--night-500));
@@ -250,7 +251,7 @@
     --danger: var(--red-700);
     --line: var(--slate-300);
     --rule: var(--slate-200);
-    --line-strong: var(--slate-500);
+    --line-strong: var(--slate-600);
     --bubble-edge: var(--slate-400);
     --focus: var(--blue-600);
     --status-offline: var(--slate-500);
@@ -390,7 +391,7 @@
   --icon-button-icon-hover: var(--ink); /* Icon khi rê chuột */
   --icon-button-bg-hover: var(--surface-2); /* Nền khi rê chuột */
   --scroll-button-bg: var(--surface); /* Nền nút cuộn */
-  --scroll-button-border: var(--line); /* Viền */
+  --scroll-button-border: var(--line-strong); /* Viền nút cuộn: đủ 3:1 để thấy mép nút nổi trên nội dung */
   --scroll-button-icon: var(--ink-2); /* Icon */
   --scroll-button-icon-hover: var(--ink); /* Icon khi rê chuột */
   --menu-bg: var(--surface); /* Nền bảng Cài đặt */
@@ -433,7 +434,7 @@
   --attachment-text: var(--ink); /* Tên tệp đính kèm */
   --attachment-meta: var(--ink-2); /* Loại/dung lượng tệp và icon tệp */
   --attachment-remove-bg-hover: var(--panel-hover); /* Nền nút bỏ tệp khi rê chuột */
-  --reply-swipe-bg: var(--brand-soft); /* Vòng tròn icon hiện ra khi vuốt tin để trả lời (hồng nhạt như bong bóng người dùng) */
+  --reply-swipe-bg: var(--brand-soft); /* Vòng tròn icon hiện ra khi vuốt tin để trả lời (xanh nhạt như bong bóng người dùng) */
   --reply-swipe-icon: var(--ink-2); /* Icon trả lời khi vuốt */
 }
 

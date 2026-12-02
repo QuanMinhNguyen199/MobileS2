@@ -267,6 +267,17 @@
           }
         }
       },
+      "600": {
+        "$type": "color",
+        "$value": "#7d889c",
+        "$description": "Viền điều khiển (sáng): ≥3:1 trên nền trắng và nền vùng chat",
+        "$extensions": {
+          "geoagent": {
+            "css": "--slate-600",
+            "figma": "slate/600"
+          }
+        }
+      },
       "700": {
         "$type": "color",
         "$value": "#526079",
@@ -1173,8 +1184,8 @@
       },
       "line-strong": {
         "$type": "color",
-        "$value": "{global.slate.500}",
-        "$description": "Viền điều khiển (ô soạn tin), 3,42:1 trên trắng",
+        "$value": "{global.slate.600}",
+        "$description": "Viền điều khiển (ô soạn tin, nút phụ, nút nổi): ≥3:1 trên nền trắng và nền vùng chat",
         "$extensions": {
           "geoagent": {
             "css": "--line-strong",
@@ -2218,8 +2229,8 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{alias.border.line}",
-        "$description": "Viền",
+        "$value": "{alias.border.line-strong}",
+        "$description": "Viền nút cuộn: đủ 3:1 để thấy mép nút nổi trên nội dung",
         "$extensions": {
           "geoagent": {
             "css": "--scroll-button-border",
@@ -2714,7 +2725,7 @@
       "bg": {
         "$type": "color",
         "$value": "{alias.brand.brand-soft}",
-        "$description": "Vòng tròn icon hiện ra khi vuốt tin để trả lời (hồng nhạt như bong bóng người dùng)",
+        "$description": "Vòng tròn icon hiện ra khi vuốt tin để trả lời (xanh nhạt như bong bóng người dùng)",
         "$extensions": {
           "geoagent": {
             "css": "--reply-swipe-bg",

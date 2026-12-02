@@ -160,6 +160,8 @@ const pluginData = {
     desc: tok.$description || "",
   })),
   component: comp.map(([p, tok]) => ({ name: p.slice(1).join("/"), alias: refName(tok.$value, "alias"), css: cssName(tok, "--" + p.slice(1).join("-")), desc: tok.$description || "" })),
+  // Bo góc cho bộ biến "GeoAgent / Size": [tên, px, mô tả]
+  radius: Object.entries(T.radius || {}).map(([k, tok]) => [k, parseFloat(tok.$value), tok.$description || ""]),
 };
 const pluginBlock = `// <token-data> SINH TỰ ĐỘNG bởi npm run tokens từ tokens/geoagent.tokens.json. Không sửa tay.\nconst TOKEN_DATA = ${JSON.stringify(pluginData)};\n// </token-data>`;
 const pluginSrc = fs.existsSync(PLUGIN) ? fs.readFileSync(PLUGIN, "utf8") : null;

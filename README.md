@@ -36,7 +36,21 @@ Không sửa tay `src/tokens.css`. Component dùng class theo token tầng Compo
 
 ## Plugin Figma
 
-Trong Figma: **Plugins → Development → Import plugin from manifest…**, chọn `figma-plugin/manifest.json`. Sau mỗi lần đổi token, chạy `npm run tokens` rồi chạy lại plugin để cập nhật biến và component trong file Figma.
+Trong Figma: **Plugins → Development → Import plugin from manifest…**, chọn `figma-plugin/manifest.json`. Plugin có hai lệnh:
+
+- **Đồng bộ biến (Sáng + Tối)**: chạy trên file bất kỳ, kể cả file trống. Tạo hoặc cập nhật bộ biến theo `tokens/geoagent.tokens.json`:
+
+  | Bộ biến | Mode | Nội dung |
+  |---|---|---|
+  | `GeoAgent / Global` | Value | Mã màu gốc (ẩn khỏi bộ chọn màu) |
+  | `GeoAgent / Alias` | Light, Dark | Màu vai trò; mỗi mode trỏ về một màu gốc |
+  | `GeoAgent / Component` | Value | Bộ phận component, trỏ về Alias nên đổi theo mode Light/Dark |
+  | `GeoAgent / Size` | Value | Bo góc `radius/*` |
+
+  Đổi giao diện trong Figma: chọn khung → **Appearance** → mode của `GeoAgent / Alias`. Nếu gói Figma không cho thêm mode, plugin tạo thêm `GeoAgent / Alias Dark` và `GeoAgent / Component Dark` (cùng tên biến, chỉ chứa bản tối).
+- **Dựng design system**: dựng lại component và khung bản tối trên trang "GeoAgent Design System" (cần sẵn khung `GeoAgent DS`).
+
+Sau mỗi lần đổi token, chạy `npm run tokens` (cập nhật bảng token trong `figma-plugin/code.js`) rồi chạy lại lệnh **Đồng bộ biến**.
 
 ## Deploy GitHub Pages bằng GitHub Actions
 
