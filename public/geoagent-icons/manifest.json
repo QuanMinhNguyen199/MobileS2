@@ -588,6 +588,20 @@
       "file": "panel.svg"
     },
     {
+      "name": "sidebar-collapse",
+      "label": "Thu gọn danh sách",
+      "group": "navigation",
+      "source": "lucide:PanelLeftClose",
+      "file": "sidebar-collapse.svg"
+    },
+    {
+      "name": "sidebar-expand",
+      "label": "Mở danh sách",
+      "group": "navigation",
+      "source": "lucide:PanelLeftOpen",
+      "file": "sidebar-expand.svg"
+    },
+    {
       "name": "expand",
       "label": "Phóng to",
       "group": "navigation",

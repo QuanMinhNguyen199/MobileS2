@@ -69,7 +69,7 @@ export default function AnswerFooter({ blocks, title, onReply }) {
         <div className="flex flex-col gap-1 text-xs text-answer-meta">
           <p className="m-0 flex items-start gap-1.5 text-pretty">
             <InfoIcon size={14} className="mt-px shrink-0" />
-            GeoAgent có thể sai. Kiểm tra lại với văn bản gốc trước khi kê khai.
+            GeoAgent có thể sai. Kiểm tra lại với văn bản gốc trước khi sử dụng.
           </p>
         </div>
       )}

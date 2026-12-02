@@ -72,7 +72,7 @@
   --text-2xl: 1.5rem;
 
   /* Màu, kiểu chữ, bo góc, đổ bóng: xem src/tokens.css (sinh từ tokens/geoagent.tokens.json, khớp Figma).
-     Tỉ lệ màu: 60% nền trắng, 30% xám ấm và sidebar đỏ, 10% đỏ thương hiệu cho thao tác chính. */
+     Tỉ lệ màu (bảng nhận diện Sở KH&CN Hà Nội): 60% nền trắng, 30% xanh lam KH&CN (sidebar, nút chính), 10% vàng Thổ (chấm, điểm nhấn nhỏ). */
   --stripe: #ffffff; /* chỉ để bản gốc dùng chung class bg-stripe; không có trong Figma */
 
   /* Vùng an toàn trên điện thoại (tai thỏ, thanh home) */
@@ -80,68 +80,96 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Sidebar desktop: chiều rộng kéo được, thu gọn thành thanh menu toàn chiều cao. */
+/* Sidebar desktop: rộng cố định, thu gọn bằng nút cạnh logo (DesktopSidebar.jsx).
+   Đã thu gọn: cột rộng 0, nút mở nổi ở góc trái; rê chuột lên nút hoặc mép trái thì danh sách trượt ra
+   nổi trên nội dung (peek). Chuyển động: peek trượt từ mép trái để thấy danh sách đến từ đâu;
+   nút mở nhấc lên khi rê chuột để báo có thể bấm. Giảm chuyển động: peek chỉ mờ dần, nút không nhấc. */
 :root[data-variant="improved"] .desktop-sidebar {
   position: relative;
+  z-index: 30;
   flex-grow: 0;
   flex-shrink: 0;
   min-inline-size: 0;
   min-block-size: 0;
 }
-:root[data-variant="improved"] .sidebar-toggle {
+:root[data-variant="improved"] .sidebar-panel {
+  block-size: 100%;
+  inline-size: 264px;
+}
+:root[data-variant="improved"] .desktop-sidebar[data-collapsed="true"] .sidebar-panel {
   position: absolute;
-  inset-block-start: calc(var(--safe-top) + 10px);
-  inset-inline-end: 8px;
-  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-drawer);
+  translate: calc(-100% - 24px) 0;
+  visibility: hidden;
+  transition: translate 160ms ease-in, visibility 0s linear 160ms;
+}
+:root[data-variant="improved"] .desktop-sidebar[data-peek="true"] .sidebar-panel {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate 240ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+/* Mép trái: vùng cảm ứng rê chuột mảnh để kéo danh sách ra mà không cần trúng nút */
+:root[data-variant="improved"] .sidebar-edge {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 8px;
+}
+
+/* Nút mở nổi: cùng màu sidebar, nhấc lên khi rê chuột */
+:root[data-variant="improved"] .sidebar-expand {
+  position: absolute;
+  inset-block-start: calc(var(--safe-top) + 12px);
+  inset-inline-start: 12px;
   display: grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  border-radius: 50%;
-  color: var(--on-frame);
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid var(--sidebar-expand-border);
+  border-radius: 12px;
+  background: var(--sidebar-expand-bg);
+  color: var(--sidebar-expand-icon);
+  box-shadow: var(--shadow-float);
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out, translate 150ms ease-out, scale 150ms ease-out;
 }
-:root[data-variant="improved"] .desktop-sidebar[data-collapsed="true"] .sidebar-toggle {
-  inset-inline-end: 4px;
-  inline-size: 32px;
+:root[data-variant="improved"] .sidebar-expand:hover {
+  background: var(--sidebar-expand-bg-hover);
+  box-shadow: var(--shadow-composer);
+  translate: 0 -2px;
 }
-:root[data-variant="improved"] .sidebar-toggle:hover {
-  background: var(--frame-hover);
+:root[data-variant="improved"] .sidebar-expand:active {
+  translate: 0 0;
+  scale: 0.96;
 }
-:root[data-variant="improved"] .sidebar-toggle:focus-visible {
-  outline-color: var(--on-frame);
-  outline-offset: -2px;
+:root[data-variant="improved"] .sidebar-expand:focus-visible {
+  outline: 2px solid var(--sidebar-expand-focus-ring);
+  outline-offset: 2px;
 }
-:root[data-variant="improved"] .sidebar-resizer {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: -4px;
-  z-index: 2;
-  inline-size: 9px;
-  cursor: col-resize;
-  touch-action: none;
+/* Đang peek: nút nằm dưới danh sách, không cần nhấc */
+:root[data-variant="improved"] .desktop-sidebar[data-peek="true"] .sidebar-expand {
+  translate: 0 0;
 }
-:root[data-variant="improved"] .sidebar-resizer::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 4px;
-  inline-size: 1px;
-  background: var(--frame-edge);
-}
-:root[data-variant="improved"] .sidebar-resizer:is(:hover, :focus-visible)::after,
-:root[data-variant="improved"] .desktop-sidebar[data-resizing="true"] .sidebar-resizer::after {
-  inline-size: 3px;
-  inset-inline-start: 3px;
-  background: var(--on-frame);
-}
-:root[data-variant="improved"] .sidebar-resizer:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -1px;
-}
-:root[data-variant="improved"].sidebar-resizing,
-:root[data-variant="improved"].sidebar-resizing * {
-  cursor: col-resize !important;
-  user-select: none;
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-variant="improved"] .desktop-sidebar[data-collapsed="true"] .sidebar-panel {
+    translate: 0 0;
+    opacity: 0;
+    transition: opacity 120ms ease-out, visibility 0s linear 120ms;
+  }
+  :root[data-variant="improved"] .desktop-sidebar[data-peek="true"] .sidebar-panel {
+    opacity: 1;
+    transition: opacity 120ms ease-out, visibility 0s;
+  }
+  :root[data-variant="improved"] .sidebar-expand,
+  :root[data-variant="improved"] .sidebar-expand:is(:hover, :active) {
+    translate: none;
+    scale: none;
+    transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
 }
 
 /* Ảnh đơn sắc màu đen (logo gotix): đảo sang trắng khi giao diện tối.

@@ -139,7 +139,7 @@ const tiered = (T) => {
   for (const s of sems) if (s.dark && s.dark !== s.prim) (usedBy[s.dark.name] ||= []).push(s.name.split("/").pop() + " (tối)");
   const darkCount = sems.filter((s) => s.dark).length;
   const families = [...new Set(prims.map((p) => p.name.split("/")[0]))];
-  const GROUP_LABEL = { brand: "Thương hiệu", sidebar: "Sidebar (nền đỏ)", surface: "Nền", text: "Chữ", border: "Viền và đường kẻ", state: "Trạng thái", avatar: "Avatar" };
+  const GROUP_LABEL = { brand: "Thương hiệu", sidebar: "Sidebar (nền xanh)", surface: "Nền", text: "Chữ", border: "Viền và đường kẻ", state: "Trạng thái", avatar: "Avatar" };
   const groups = [...new Set(sems.map((s) => s.group))];
   const primitive = section("primitive", "Global", `${prims.length} biến · primitive`,
     "Giá trị màu gốc. Cột Alias sử dụng cho biết vai trò nào đang tham chiếu đến biến này.",

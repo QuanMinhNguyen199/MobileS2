@@ -1,7 +1,7 @@
 // Sinh src/tokens.css từ tokens/geoagent.tokens.json (chuẩn W3C DTCG).
 // Chạy: npm run tokens  ·  Kiểm tra không ghi file: npm run tokens -- --check
 //
-// Luồng đồng bộ: sửa token trong Figma → plugin GeoAgent DS Builder → "Tải tokens.json"
+// Luồng đồng bộ: sửa token trong Figma → plugin Sở KH&CN DS Builder → "Tải tokens.json"
 // → chép đè tokens/geoagent.tokens.json → npm run tokens. Không sửa tay src/tokens.css.
 import fs from "node:fs";
 import path from "node:path";

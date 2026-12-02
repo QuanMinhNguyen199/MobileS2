@@ -17,7 +17,7 @@ const LEAD = new RegExp(
 );
 // Tiểu từ cuối câu không mang nội dung
 // ("không"/"chưa" ở cuối là tiểu từ hỏi: "Hóa đơn điện tử có bắt buộc chưa?").
-// Từ hỏi ở cuối cũng bỏ, chủ đề chỉ cần danh từ: "Thuế GTGT là gì" → "Thuế GTGT".
+// Từ hỏi ở cuối cũng bỏ, chủ đề chỉ cần danh từ: "Nhiệm vụ KH&CN là gì" → "Nhiệm vụ KH&CN".
 const TAIL = /[\s,]*(?:ạ|nhé|nha|với|vậy|thế|không|chưa|được không|giúp (?:tôi|mình|em)|(?:là )?(?:gì|khi nào|bao giờ|bao nhiêu|(?:như )?thế nào|ra sao|ở đâu))?[\s?.!…]*$/iu;
 
 export function briefTopic(text, max = 48) {

@@ -31,22 +31,22 @@ giữ nguyên cấu trúc nguồn. CSS của bảng nằm ở `scripts/token-pag
 
 | Tầng | Ví dụ | Trỏ về | Ai dùng |
 |---|---|---|---|
-| **Global** | `red/700` → `--red-700: #a3141a` | mã màu | chỉ Alias |
-| **Alias** | `brand/brand` → `--brand: var(--red-700)` (tối: `--ember-600`) | Global, có Light/Dark | Component |
+| **Global** | `blue/700` → `--blue-700: #0b4fa8` | mã màu | chỉ Alias |
+| **Alias** | `brand/brand` → `--brand: var(--blue-700)` (tối: `--blue-400`) | Global, có Light/Dark | Component |
 | **Component** | `button-primary/bg` → `--button-primary-bg: var(--brand)` | Alias | code component |
 
 - Code component dùng **class Component**: `bg-button-primary-bg`, `text-composer-send-icon`, `border-search-border`…
   Không dùng thẳng Alias (`bg-brand`) hay Global trong component; class Alias vẫn còn ở vài file chưa chuyển
   (`MobileWebPane.jsx`, `DesktopSidebar.jsx`, `Root.jsx`).
-- Đổi màu cho dự án khác: sửa Global (ví dụ `red/700` là màu thương hiệu).
+- Đổi màu cho dự án khác: sửa Global (ví dụ `blue/700` là màu thương hiệu).
 - Đổi màu riêng một bộ phận (ví dụ nút gửi khác nút chính): trỏ token Component đó sang alias khác.
 - Thêm bộ phận mới: thêm token vào `component` trong JSON, trỏ về alias có sẵn, rồi `npm run tokens`.
 
 ## Giao diện tối
 
 Mỗi màu vai trò có thêm bản tối ở `$extensions.geoagent.dark`, cũng trỏ về một màu gốc
-(họ `night/*` cho nền và chữ, `ember/*` cho đỏ, thêm vài bậc của `gold`, `teal`, `violet`, `blue`).
-Class không đổi: `bg-brand` tự là đỏ sáng hơn khi tối. Component không cần `dark:`.
+(họ `night/*` cho nền và chữ, `blue/*` sáng hơn cho thương hiệu, thêm vài bậc của `gold`, `red`, `green`, `teal`, `violet`).
+Class không đổi: `bg-brand` tự là xanh sáng hơn khi tối. Component không cần `dark:`.
 
 - `src/tokens.css` dùng `light-dark()`; trình duyệt cũ dùng `prefers-color-scheme` khi chọn Theo hệ thống.
   Lựa chọn Sáng/Tối thủ công ghi đè token trực tiếp để vẫn hoạt động khi chưa hỗ trợ `light-dark()`.
@@ -78,9 +78,28 @@ Mô tả của từng component trong Figma ghi sẵn cách gọi component Reac
 ## Đồng bộ từ Figma
 
 1. Sửa token trong Figma (Variables → GeoAgent / Global, Alias hoặc Component; Text / Effect styles).
-2. Chạy plugin **GeoAgent DS Builder** → cửa sổ báo cáo → **Tải tokens.json**.
+2. Chạy plugin **Sở KH&CN DS Builder** → cửa sổ báo cáo → **Tải tokens.json**.
 3. Chép đè file vừa tải vào `tokens/geoagent.tokens.json`.
 4. `npm run tokens` (ghi `src/tokens.css`). Xem lại diff, chạy app kiểm tra.
 
 `npm run tokens:check` báo lỗi nếu `src/tokens.css` không khớp JSON (dùng được trong CI).
 Script cũng từ chối Alias không trỏ về Global và Component không trỏ về Alias, để không ai gõ mã màu thẳng vào tầng trên.
+
+## Bảng màu nhận diện
+
+Theo bảng màu đề xuất của Sở KH&CN Hà Nội (tỉ lệ 60 – 30 – 10):
+
+| Vai trò | Global | Mã |
+|---|---|---|
+| Xanh lam KH&CN (màu chính: sidebar, nút chính, logo) | `blue/700` | `#0b4fa8` |
+| Vàng Thổ (điểm nhấn nhỏ: chấm chưa đọc) | `gold/400` | `#ffc20e` |
+| Trắng Kim (nền) | `base/white` | `#ffffff` |
+| Xanh navy (chữ chính) | `navy/900` | `#0b1f44` |
+| Xanh số (màu thương hiệu ở giao diện tối) | `blue/400` | `#4fa3ff` |
+| Xanh nền nhạt | `blue/50` | `#eaf2fc` |
+| Xám chữ phụ | `slate/700` | `#526079` |
+| Xám viền | `slate/300` | `#d5dce8` |
+| Thành công / Thông tin / Cảnh báo / Lỗi | `green/700`, `blue/600`, `gold/600`, `red/700` | `#17784a`, `#1c6ed6`, `#e89b00`, `#c62828` |
+
+Màu trạng thái chỉ dùng cho thông báo trong app (alias `state/success`, `state/info`, `state/warning`, `text/danger`).
+`state/warning` không dùng làm màu chữ trên nền trắng (tương phản 2,3:1).

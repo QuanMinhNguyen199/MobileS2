@@ -4,7 +4,7 @@ import { AssistantIcon } from "../icons.jsx";
 // Mỗi người một sắc nhạt cố định theo chữ cái đầu: nhận diện, không phải dữ liệu
 // Màu lấy từ token avatar/* (src/tokens.css), khớp biến thể Tone=Red/Amber/Teal/Violet của component Avatar trong Figma
 const TINTS = [
-  ["var(--avatar-red-bg)", "var(--avatar-red-fg)"],
+  ["var(--avatar-blue-bg)", "var(--avatar-blue-fg)"],
   ["var(--avatar-amber-bg)", "var(--avatar-amber-fg)"],
   ["var(--avatar-teal-bg)", "var(--avatar-teal-fg)"],
   ["var(--avatar-violet-bg)", "var(--avatar-violet-fg)"],

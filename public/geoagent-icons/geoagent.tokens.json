@@ -13,444 +13,365 @@
         }
       }
     },
-    "red": {
+    "blue": {
       "50": {
         "$type": "color",
-        "$value": "#f8e3e1",
+        "$value": "#eaf2fc",
+        "$description": "Xanh nền nhạt",
         "$extensions": {
           "geoagent": {
-            "css": "--red-50",
-            "figma": "red/50"
+            "css": "--blue-50",
+            "figma": "blue/50"
           }
         }
       },
       "100": {
         "$type": "color",
-        "$value": "#f8e2da",
+        "$value": "#dce8f8",
         "$extensions": {
           "geoagent": {
-            "css": "--red-100",
-            "figma": "red/100"
-          }
-        }
-      },
-      "150": {
-        "$type": "color",
-        "$value": "#f6dcd6",
-        "$extensions": {
-          "geoagent": {
-            "css": "--red-150",
-            "figma": "red/150"
+            "css": "--blue-100",
+            "figma": "blue/100"
           }
         }
       },
       "200": {
         "$type": "color",
-        "$value": "#f5d6d0",
+        "$value": "#b8d1f2",
         "$extensions": {
           "geoagent": {
-            "css": "--red-200",
-            "figma": "red/200"
+            "css": "--blue-200",
+            "figma": "blue/200"
           }
         }
       },
-      "250": {
+      "300": {
         "$type": "color",
-        "$value": "#f2cfc6",
+        "$value": "#7cc4ff",
+        "$description": "Xanh ăng-ten logo",
         "$extensions": {
           "geoagent": {
-            "css": "--red-250",
-            "figma": "red/250"
+            "css": "--blue-300",
+            "figma": "blue/300"
+          }
+        }
+      },
+      "350": {
+        "$type": "color",
+        "$value": "#6aa9ff",
+        "$description": "Thông tin (tối)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--blue-350",
+            "figma": "blue/350"
           }
         }
       },
       "400": {
         "$type": "color",
-        "$value": "#e39a90",
+        "$value": "#4fa3ff",
+        "$description": "Xanh số",
         "$extensions": {
           "geoagent": {
-            "css": "--red-400",
-            "figma": "red/400"
+            "css": "--blue-400",
+            "figma": "blue/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#3d8fef",
+        "$extensions": {
+          "geoagent": {
+            "css": "--blue-500",
+            "figma": "blue/500"
           }
         }
       },
       "600": {
         "$type": "color",
-        "$value": "#ae2f33",
+        "$value": "#1c6ed6",
+        "$description": "Thông tin",
         "$extensions": {
           "geoagent": {
-            "css": "--red-600",
-            "figma": "red/600"
+            "css": "--blue-600",
+            "figma": "blue/600"
           }
         }
       },
       "650": {
         "$type": "color",
-        "$value": "#d9251d",
+        "$value": "#1a5db5",
         "$extensions": {
           "geoagent": {
-            "css": "--red-650",
-            "figma": "red/650"
+            "css": "--blue-650",
+            "figma": "blue/650"
           }
         }
       },
       "700": {
         "$type": "color",
-        "$value": "#a3141a",
+        "$value": "#0b4fa8",
+        "$description": "Xanh lam KH&CN (màu chính)",
         "$extensions": {
           "geoagent": {
-            "css": "--red-700",
-            "figma": "red/700"
-          }
-        }
-      },
-      "750": {
-        "$type": "color",
-        "$value": "#8a1c22",
-        "$extensions": {
-          "geoagent": {
-            "css": "--red-750",
-            "figma": "red/750"
+            "css": "--blue-700",
+            "figma": "blue/700"
           }
         }
       },
       "800": {
         "$type": "color",
-        "$value": "#8a1218",
+        "$value": "#093f86",
         "$extensions": {
           "geoagent": {
-            "css": "--red-800",
-            "figma": "red/800"
+            "css": "--blue-800",
+            "figma": "blue/800"
           }
         }
       },
       "850": {
         "$type": "color",
-        "$value": "#85101a",
+        "$value": "#08397a",
+        "$description": "Nền sidebar (sáng): tối hơn Xanh lam KH&CN để logo nổi",
         "$extensions": {
           "geoagent": {
-            "css": "--red-850",
-            "figma": "red/850"
+            "css": "--blue-850",
+            "figma": "blue/850"
           }
         }
       },
       "900": {
         "$type": "color",
-        "$value": "#741015",
+        "$value": "#072f66",
         "$extensions": {
           "geoagent": {
-            "css": "--red-900",
-            "figma": "red/900"
-          }
-        }
-      }
-    },
-    "ember": {
-      "200": {
-        "$type": "color",
-        "$value": "#f2bcb7",
-        "$extensions": {
-          "geoagent": {
-            "css": "--ember-200",
-            "figma": "ember/200"
+            "css": "--blue-900",
+            "figma": "blue/900"
           }
         }
       },
       "920": {
         "$type": "color",
-        "$value": "#4a2224",
+        "$value": "#15315a",
         "$extensions": {
           "geoagent": {
-            "css": "--ember-920",
-            "figma": "ember/920"
+            "css": "--blue-920",
+            "figma": "blue/920"
           }
         }
       }
     },
-    "coral": {
-      "300": {
-        "$type": "color",
-        "$value": "#ff8a80",
-        "$extensions": {
-          "geoagent": {
-            "css": "--coral-300",
-            "figma": "coral/300"
-          }
-        }
-      },
-      "350": {
-        "$type": "color",
-        "$value": "#ff8478",
-        "$extensions": {
-          "geoagent": {
-            "css": "--coral-350",
-            "figma": "coral/350"
-          }
-        }
-      },
-      "400": {
-        "$type": "color",
-        "$value": "#ff6a5c",
-        "$extensions": {
-          "geoagent": {
-            "css": "--coral-400",
-            "figma": "coral/400"
-          }
-        }
-      },
-      "500": {
-        "$type": "color",
-        "$value": "#f2574a",
-        "$extensions": {
-          "geoagent": {
-            "css": "--coral-500",
-            "figma": "coral/500"
-          }
-        }
-      },
+    "navy": {
       "900": {
         "$type": "color",
-        "$value": "#4a2420",
+        "$value": "#0b1f44",
+        "$description": "Xanh navy (chữ chính)",
         "$extensions": {
           "geoagent": {
-            "css": "--coral-900",
-            "figma": "coral/900"
+            "css": "--navy-900",
+            "figma": "navy/900"
           }
         }
       }
     },
-    "rose": {
-      "700": {
-        "$type": "color",
-        "$value": "#7a4b47",
-        "$extensions": {
-          "geoagent": {
-            "css": "--rose-700",
-            "figma": "rose/700"
-          }
-        }
-      }
-    },
-    "warm": {
+    "slate": {
       "25": {
         "$type": "color",
-        "$value": "#fff7f0",
+        "$value": "#f7f9fc",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-25",
-            "figma": "warm/25"
+            "css": "--slate-25",
+            "figma": "slate/25"
           }
         }
       },
       "50": {
         "$type": "color",
-        "$value": "#fcf8f7",
+        "$value": "#f2f5f9",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-50",
-            "figma": "warm/50"
+            "css": "--slate-50",
+            "figma": "slate/50"
           }
         }
       },
       "100": {
         "$type": "color",
-        "$value": "#f6f1ee",
+        "$value": "#eef2f7",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-100",
-            "figma": "warm/100"
-          }
-        }
-      },
-      "150": {
-        "$type": "color",
-        "$value": "#f5f1ee",
-        "$extensions": {
-          "geoagent": {
-            "css": "--warm-150",
-            "figma": "warm/150"
+            "css": "--slate-100",
+            "figma": "slate/100"
           }
         }
       },
       "200": {
         "$type": "color",
-        "$value": "#f0e9e6",
+        "$value": "#e6ebf2",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-200",
-            "figma": "warm/200"
+            "css": "--slate-200",
+            "figma": "slate/200"
           }
         }
       },
       "250": {
         "$type": "color",
-        "$value": "#eee6e2",
+        "$value": "#e2e8f0",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-250",
-            "figma": "warm/250"
+            "css": "--slate-250",
+            "figma": "slate/250"
           }
         }
       },
       "300": {
         "$type": "color",
-        "$value": "#e7dfdb",
+        "$value": "#d5dce8",
+        "$description": "Xám viền",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-300",
-            "figma": "warm/300"
+            "css": "--slate-300",
+            "figma": "slate/300"
           }
         }
       },
       "350": {
         "$type": "color",
-        "$value": "#e7ddd8",
+        "$value": "#d0d9e6",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-350",
-            "figma": "warm/350"
+            "css": "--slate-350",
+            "figma": "slate/350"
           }
         }
       },
       "400": {
         "$type": "color",
-        "$value": "#d9cdc8",
+        "$value": "#c2ccda",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-400",
-            "figma": "warm/400"
+            "css": "--slate-400",
+            "figma": "slate/400"
           }
         }
       },
       "500": {
         "$type": "color",
-        "$value": "#9a8f8c",
+        "$value": "#8a95a8",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-500",
-            "figma": "warm/500"
-          }
-        }
-      },
-      "550": {
-        "$type": "color",
-        "$value": "#958884",
-        "$extensions": {
-          "geoagent": {
-            "css": "--warm-550",
-            "figma": "warm/550"
+            "css": "--slate-500",
+            "figma": "slate/500"
           }
         }
       },
       "700": {
         "$type": "color",
-        "$value": "#6b5f5c",
+        "$value": "#526079",
+        "$description": "Xám chữ phụ",
         "$extensions": {
           "geoagent": {
-            "css": "--warm-700",
-            "figma": "warm/700"
-          }
-        }
-      },
-      "950": {
-        "$type": "color",
-        "$value": "#1d1416",
-        "$extensions": {
-          "geoagent": {
-            "css": "--warm-950",
-            "figma": "warm/950"
+            "css": "--slate-700",
+            "figma": "slate/700"
           }
         }
       }
     },
-    "dusk": {
+    "night": {
       "50": {
         "$type": "color",
-        "$value": "#fbf3ec",
+        "$value": "#f2f6fc",
+        "$description": "Chữ chính (tối)",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-50",
-            "figma": "dusk/50"
+            "css": "--night-50",
+            "figma": "night/50"
           }
         }
       },
       "300": {
         "$type": "color",
-        "$value": "#c9b8af",
+        "$value": "#a9b6cc",
+        "$description": "Chữ phụ (tối)",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-300",
-            "figma": "dusk/300"
+            "css": "--night-300",
+            "figma": "night/300"
           }
         }
       },
       "500": {
         "$type": "color",
-        "$value": "#8c756c",
+        "$value": "#66758f",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-500",
-            "figma": "dusk/500"
+            "css": "--night-500",
+            "figma": "night/500"
           }
         }
       },
       "700": {
         "$type": "color",
-        "$value": "#4a3530",
+        "$value": "#2a3b5f",
+        "$description": "Viền (tối)",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-700",
-            "figma": "dusk/700"
+            "css": "--night-700",
+            "figma": "night/700"
           }
         }
       },
       "750": {
         "$type": "color",
-        "$value": "#44302b",
+        "$value": "#22345a",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-750",
-            "figma": "dusk/750"
+            "css": "--night-750",
+            "figma": "night/750"
           }
         }
       },
       "800": {
         "$type": "color",
-        "$value": "#3d2925",
+        "$value": "#213560",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-800",
-            "figma": "dusk/800"
+            "css": "--night-800",
+            "figma": "night/800"
           }
         }
       },
       "850": {
         "$type": "color",
-        "$value": "#35221e",
+        "$value": "#1a2d55",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-850",
-            "figma": "dusk/850"
+            "css": "--night-850",
+            "figma": "night/850"
           }
         }
       },
       "900": {
         "$type": "color",
-        "$value": "#2a1a17",
+        "$value": "#13244a",
+        "$description": "Nền thẻ (tối)",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-900",
-            "figma": "dusk/900"
+            "css": "--night-900",
+            "figma": "night/900"
           }
         }
       },
       "950": {
         "$type": "color",
-        "$value": "#1c1210",
+        "$value": "#0a1630",
+        "$description": "Nền trang (tối)",
         "$extensions": {
           "geoagent": {
-            "css": "--dusk-950",
-            "figma": "dusk/950"
+            "css": "--night-950",
+            "figma": "night/950"
           }
         }
       }
@@ -458,7 +379,7 @@
     "gold": {
       "100": {
         "$type": "color",
-        "$value": "#f6ecd6",
+        "$value": "#fff3cc",
         "$extensions": {
           "geoagent": {
             "css": "--gold-100",
@@ -476,23 +397,36 @@
           }
         }
       },
-      "300": {
-        "$type": "color",
-        "$value": "#ffd21f",
-        "$extensions": {
-          "geoagent": {
-            "css": "--gold-300",
-            "figma": "gold/300"
-          }
-        }
-      },
       "400": {
         "$type": "color",
-        "$value": "#e9b84a",
+        "$value": "#ffc20e",
+        "$description": "Vàng Thổ",
         "$extensions": {
           "geoagent": {
             "css": "--gold-400",
             "figma": "gold/400"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ffb020",
+        "$description": "Cảnh báo (tối)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--gold-500",
+            "figma": "gold/500"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#e89b00",
+        "$description": "Cảnh báo",
+        "$extensions": {
+          "geoagent": {
+            "css": "--gold-600",
+            "figma": "gold/600"
           }
         }
       },
@@ -518,7 +452,7 @@
       },
       "950": {
         "$type": "color",
-        "$value": "#3d1205",
+        "$value": "#3d2a00",
         "$extensions": {
           "geoagent": {
             "css": "--gold-950",
@@ -527,24 +461,50 @@
         }
       }
     },
-    "blue": {
-      "400": {
+    "red": {
+      "300": {
         "$type": "color",
-        "$value": "#6aa9ff",
+        "$value": "#ff6b6b",
+        "$description": "Lỗi (tối)",
         "$extensions": {
           "geoagent": {
-            "css": "--blue-400",
-            "figma": "blue/400"
+            "css": "--red-300",
+            "figma": "red/300"
           }
         }
       },
-      "600": {
+      "700": {
         "$type": "color",
-        "$value": "#1a5fd6",
+        "$value": "#c62828",
+        "$description": "Lỗi",
         "$extensions": {
           "geoagent": {
-            "css": "--blue-600",
-            "figma": "blue/600"
+            "css": "--red-700",
+            "figma": "red/700"
+          }
+        }
+      }
+    },
+    "green": {
+      "300": {
+        "$type": "color",
+        "$value": "#4cc38a",
+        "$description": "Thành công (tối)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--green-300",
+            "figma": "green/300"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#17784a",
+        "$description": "Thành công",
+        "$extensions": {
+          "geoagent": {
+            "css": "--green-700",
+            "figma": "green/700"
           }
         }
       }
@@ -634,117 +594,117 @@
       }
     },
     "alpha": {
-      "warm-25-a15": {
+      "white-a15": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            0.9686,
-            0.9412
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 0.15,
-          "hex": "#fff7f0"
+          "hex": "#ffffff"
         },
         "$extensions": {
           "geoagent": {
-            "css": "--alpha-warm-25-a15",
-            "figma": "alpha/warm-25-a15"
+            "css": "--alpha-white-a15",
+            "figma": "alpha/white-a15"
           }
         }
       },
-      "warm-25-a16": {
+      "white-a16": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            0.9686,
-            0.9412
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 0.16,
-          "hex": "#fff7f0"
+          "hex": "#ffffff"
         },
         "$extensions": {
           "geoagent": {
-            "css": "--alpha-warm-25-a16",
-            "figma": "alpha/warm-25-a16"
+            "css": "--alpha-white-a16",
+            "figma": "alpha/white-a16"
           }
         }
       },
-      "warm-950-a40": {
+      "white-a35": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1137,
-            0.0784,
-            0.0863
-          ],
-          "alpha": 0.4,
-          "hex": "#1d1416"
-        },
-        "$extensions": {
-          "geoagent": {
-            "css": "--alpha-warm-950-a40",
-            "figma": "alpha/warm-950-a40"
-          }
-        }
-      },
-      "warm-950-a35": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.1137,
-            0.0784,
-            0.0863
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 0.35,
-          "hex": "#1d1416"
+          "hex": "#ffffff"
         },
         "$extensions": {
           "geoagent": {
-            "css": "--alpha-warm-950-a35",
-            "figma": "alpha/warm-950-a35"
+            "css": "--alpha-white-a35",
+            "figma": "alpha/white-a35"
           }
         }
       },
-      "warm-25-a35": {
+      "white-a50": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            0.9686,
-            0.9412
-          ],
-          "alpha": 0.35,
-          "hex": "#fff7f0"
-        },
-        "$extensions": {
-          "geoagent": {
-            "css": "--alpha-warm-25-a35",
-            "figma": "alpha/warm-25-a35"
-          }
-        }
-      },
-      "warm-25-a50": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            1,
-            0.9686,
-            0.9412
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 0.5,
-          "hex": "#fff7f0"
+          "hex": "#ffffff"
         },
         "$extensions": {
           "geoagent": {
-            "css": "--alpha-warm-25-a50",
-            "figma": "alpha/warm-25-a50"
+            "css": "--alpha-white-a50",
+            "figma": "alpha/white-a50"
+          }
+        }
+      },
+      "navy-a40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.1216,
+            0.2667
+          ],
+          "alpha": 0.4,
+          "hex": "#0b1f44"
+        },
+        "$extensions": {
+          "geoagent": {
+            "css": "--alpha-navy-a40",
+            "figma": "alpha/navy-a40"
+          }
+        }
+      },
+      "navy-a35": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.1216,
+            0.2667
+          ],
+          "alpha": 0.35,
+          "hex": "#0b1f44"
+        },
+        "$extensions": {
+          "geoagent": {
+            "css": "--alpha-navy-a35",
+            "figma": "alpha/navy-a35"
           }
         }
       },
@@ -773,85 +733,85 @@
     "brand": {
       "brand": {
         "$type": "color",
-        "$value": "{global.red.700}",
+        "$value": "{global.blue.700}",
         "$description": "Màu thương hiệu: nút chính, nút gửi, chấm danh sách",
         "$extensions": {
           "geoagent": {
             "css": "--brand",
             "figma": "brand/brand",
-            "dark": "{global.coral.400}"
+            "dark": "{global.blue.400}"
           }
         }
       },
       "brand-hover": {
         "$type": "color",
-        "$value": "{global.red.800}",
+        "$value": "{global.blue.800}",
         "$description": "Nút chính khi rê chuột",
         "$extensions": {
           "geoagent": {
             "css": "--brand-hover",
             "figma": "brand/brand-hover",
-            "dark": "{global.coral.350}"
+            "dark": "{global.blue.300}"
           }
         }
       },
       "brand-pressed": {
         "$type": "color",
-        "$value": "{global.red.900}",
+        "$value": "{global.blue.900}",
         "$description": "Nút chính khi nhấn",
         "$extensions": {
           "geoagent": {
             "css": "--brand-pressed",
             "figma": "brand/brand-pressed",
-            "dark": "{global.coral.500}"
+            "dark": "{global.blue.500}"
           }
         }
       },
       "brand-soft": {
         "$type": "color",
-        "$value": "{global.red.200}",
+        "$value": "{global.blue.100}",
         "$description": "Bong bóng tin của người dùng",
         "$extensions": {
           "geoagent": {
             "css": "--brand-soft",
             "figma": "brand/brand-soft",
-            "dark": "{global.coral.900}"
+            "dark": "{global.blue.920}"
           }
         }
       },
       "brand-mark": {
         "$type": "color",
-        "$value": "{global.red.650}",
-        "$description": "Nền dấu hiệu thương hiệu (avatar GeoAgent): Đỏ Thuế, giống nhau ở cả hai giao diện",
+        "$value": "{global.blue.700}",
+        "$description": "Nền dấu hiệu thương hiệu (avatar GeoAgent): Xanh lam KH&CN, giống nhau ở cả hai giao diện",
         "$extensions": {
           "geoagent": {
             "css": "--brand-mark",
             "figma": "brand/brand-mark",
-            "dark": "{global.red.650}"
+            "dark": "{global.blue.700}"
           }
         }
       },
       "mark-glyph": {
         "$type": "color",
-        "$value": "{global.gold.300}",
-        "$description": "Dấu hiệu vàng trên nền brand-mark (avatar GeoAgent): giống nhau ở cả hai giao diện",
+        "$value": "{global.base.white}",
+        "$description": "Dấu hiệu trắng trên nền brand-mark (avatar GeoAgent): giống nhau ở cả hai giao diện",
         "$extensions": {
           "geoagent": {
             "css": "--brand-mark-glyph",
             "figma": "brand/mark-glyph",
-            "dark": "{global.gold.300}"
+            "dark": "{global.base.white}"
           }
         }
       },
       "gold": {
         "$type": "color",
         "$value": "{global.gold.400}",
-        "$description": "Vàng nhấn: tab đang chọn, chấm chưa đọc, icon trợ lý",
+        "$description": "Vàng Thổ (điểm nhấn 10%): tab đang chọn, chấm chưa đọc",
         "$extensions": {
           "geoagent": {
             "css": "--gold",
             "figma": "brand/gold",
-            "dark": "{global.gold.300}"
+            "dark": "{global.gold.400}"
           }
         }
       },
@@ -871,145 +831,145 @@
     "sidebar": {
       "frame": {
         "$type": "color",
-        "$value": "{global.red.700}",
-        "$description": "Nền sidebar và màn đăng nhập",
+        "$value": "{global.blue.850}",
+        "$description": "Nền sidebar và màn đăng nhập (tối hơn màu logo để logo không lẫn)",
         "$extensions": {
           "geoagent": {
             "css": "--frame",
             "figma": "sidebar/frame",
-            "dark": "{global.dusk.900}"
+            "dark": "{global.night.900}"
           }
         }
       },
       "frame-hover": {
         "$type": "color",
-        "$value": "{global.red.600}",
+        "$value": "{global.blue.800}",
         "$description": "Mục sidebar khi rê chuột",
         "$extensions": {
           "geoagent": {
             "css": "--frame-hover",
             "figma": "sidebar/frame-hover",
-            "dark": "{global.dusk.850}"
+            "dark": "{global.night.850}"
           }
         }
       },
       "frame-active": {
         "$type": "color",
-        "$value": "{global.warm.25}",
-        "$description": "Mục sidebar đang chọn (viên trắng ấm)",
+        "$value": "{global.base.white}",
+        "$description": "Mục sidebar đang chọn (viên trắng)",
         "$extensions": {
           "geoagent": {
             "css": "--frame-active",
             "figma": "sidebar/frame-active",
-            "dark": "{global.coral.900}"
+            "dark": "{global.blue.920}"
           }
         }
       },
       "frame-sunken": {
         "$type": "color",
-        "$value": "{global.red.850}",
-        "$description": "Ô tìm kiếm trên nền đỏ",
+        "$value": "{global.blue.900}",
+        "$description": "Ô tìm kiếm trên nền xanh",
         "$extensions": {
           "geoagent": {
             "css": "--frame-sunken",
             "figma": "sidebar/frame-sunken",
-            "dark": "{global.dusk.950}"
+            "dark": "{global.night.950}"
           }
         }
       },
       "frame-edge": {
         "$type": "color",
-        "$value": "{global.red.400}",
-        "$description": "Viền ô tìm kiếm, vạch kéo sidebar",
+        "$value": "{global.blue.400}",
+        "$description": "Viền ô tìm kiếm, viền nút mở sidebar",
         "$extensions": {
           "geoagent": {
             "css": "--frame-edge",
             "figma": "sidebar/frame-edge",
-            "dark": "{global.dusk.500}"
+            "dark": "{global.night.500}"
           }
         }
       },
       "on-frame": {
         "$type": "color",
-        "$value": "{global.warm.25}",
-        "$description": "Chữ chính trên nền đỏ",
+        "$value": "{global.base.white}",
+        "$description": "Chữ chính trên nền xanh",
         "$extensions": {
           "geoagent": {
             "css": "--on-frame",
             "figma": "sidebar/on-frame",
-            "dark": "{global.dusk.50}"
+            "dark": "{global.night.50}"
           }
         }
       },
       "on-frame-muted": {
         "$type": "color",
-        "$value": "{global.red.250}",
-        "$description": "Chữ phụ trên nền đỏ",
+        "$value": "{global.blue.200}",
+        "$description": "Chữ phụ trên nền xanh",
         "$extensions": {
           "geoagent": {
             "css": "--on-frame-muted",
             "figma": "sidebar/on-frame-muted",
-            "dark": "{global.dusk.300}"
+            "dark": "{global.night.300}"
           }
         }
       },
       "on-frame-muted-strong": {
         "$type": "color",
-        "$value": "{global.red.100}",
+        "$value": "{global.blue.100}",
         "$description": "Chữ phụ khi rê chuột",
         "$extensions": {
           "geoagent": {
             "css": "--on-frame-muted-strong",
             "figma": "sidebar/on-frame-muted-strong",
-            "dark": "{global.dusk.50}"
+            "dark": "{global.night.50}"
           }
         }
       },
       "on-frame-active-muted": {
         "$type": "color",
-        "$value": "{global.rose.700}",
+        "$value": "{global.slate.700}",
         "$description": "Chữ phụ trong mục đang chọn",
         "$extensions": {
           "geoagent": {
             "css": "--on-frame-active-muted",
             "figma": "sidebar/on-frame-active-muted",
-            "dark": "{global.dusk.300}"
+            "dark": "{global.night.300}"
           }
         }
       },
       "divider": {
         "$type": "color",
-        "$value": "{global.alpha.warm-25-a15}",
-        "$description": "Đường kẻ trên nền đỏ",
+        "$value": "{global.alpha.white-a15}",
+        "$description": "Đường kẻ trên nền xanh",
         "$extensions": {
           "geoagent": {
             "css": "--divider",
             "figma": "sidebar/divider",
-            "dark": "{global.alpha.warm-25-a15}"
+            "dark": "{global.alpha.white-a15}"
           }
         }
       },
       "on-frame-active": {
         "$type": "color",
-        "$value": "{global.red.700}",
+        "$value": "{global.blue.700}",
         "$description": "Chữ trên viên sáng của mục đang chọn (tên, chữ cái avatar)",
         "$extensions": {
           "geoagent": {
             "css": "--on-frame-active",
             "figma": "sidebar/on-frame-active",
-            "dark": "{global.coral.400}"
+            "dark": "{global.blue.400}"
           }
         }
       },
       "scrollbar": {
         "$type": "color",
-        "$value": "{global.alpha.warm-25-a50}",
-        "$description": "Thanh cuộn trên sidebar đỏ",
+        "$value": "{global.alpha.white-a50}",
+        "$description": "Thanh cuộn trên sidebar xanh",
         "$extensions": {
           "geoagent": {
             "css": "--scrollbar-frame",
             "figma": "sidebar/scrollbar",
-            "dark": "{global.alpha.warm-25-a50}"
+            "dark": "{global.alpha.white-a50}"
           }
         }
       }
@@ -1023,19 +983,19 @@
           "geoagent": {
             "css": "--surface",
             "figma": "surface/surface",
-            "dark": "{global.dusk.900}"
+            "dark": "{global.night.900}"
           }
         }
       },
       "surface-2": {
         "$type": "color",
-        "$value": "{global.warm.150}",
+        "$value": "{global.slate.50}",
         "$description": "Nền nút trung tính khi rê chuột",
         "$extensions": {
           "geoagent": {
             "css": "--surface-2",
             "figma": "surface/surface-2",
-            "dark": "{global.dusk.850}"
+            "dark": "{global.night.850}"
           }
         }
       },
@@ -1047,61 +1007,61 @@
           "geoagent": {
             "css": "--surface-raised",
             "figma": "surface/raised",
-            "dark": "{global.dusk.800}"
+            "dark": "{global.night.800}"
           }
         }
       },
       "canvas": {
         "$type": "color",
-        "$value": "{global.warm.50}",
+        "$value": "{global.slate.25}",
         "$description": "Nền vùng hội thoại",
         "$extensions": {
           "geoagent": {
             "css": "--canvas",
             "figma": "surface/canvas",
-            "dark": "{global.dusk.950}"
+            "dark": "{global.night.950}"
           }
         }
       },
       "panel": {
         "$type": "color",
-        "$value": "{global.warm.100}",
+        "$value": "{global.slate.100}",
         "$description": "Nút tròn trong ô soạn tin khi rê chuột",
         "$extensions": {
           "geoagent": {
             "css": "--panel",
             "figma": "surface/panel",
-            "dark": "{global.dusk.850}"
+            "dark": "{global.night.850}"
           }
         }
       },
       "panel-hover": {
         "$type": "color",
-        "$value": "{global.warm.250}",
+        "$value": "{global.slate.250}",
         "$description": "Panel khi rê chuột",
         "$extensions": {
           "geoagent": {
             "css": "--panel-hover",
             "figma": "surface/panel-hover",
-            "dark": "{global.dusk.800}"
+            "dark": "{global.night.800}"
           }
         }
       },
       "panel-active": {
         "$type": "color",
-        "$value": "{global.warm.350}",
+        "$value": "{global.slate.350}",
         "$description": "Panel khi nhấn",
         "$extensions": {
           "geoagent": {
             "css": "--panel-active",
             "figma": "surface/panel-active",
-            "dark": "{global.dusk.700}"
+            "dark": "{global.night.700}"
           }
         }
       },
       "scrim": {
         "$type": "color",
-        "$value": "{global.alpha.warm-950-a40}",
+        "$value": "{global.alpha.navy-a40}",
         "$description": "Lớp phủ sau ngăn kéo trên điện thoại",
         "$extensions": {
           "geoagent": {
@@ -1113,13 +1073,13 @@
       },
       "scrollbar": {
         "$type": "color",
-        "$value": "{global.alpha.warm-950-a35}",
+        "$value": "{global.alpha.navy-a35}",
         "$description": "Thanh cuộn trên nền sáng/tối",
         "$extensions": {
           "geoagent": {
             "css": "--scrollbar",
             "figma": "surface/scrollbar",
-            "dark": "{global.alpha.warm-25-a35}"
+            "dark": "{global.alpha.white-a35}"
           }
         }
       }
@@ -1127,37 +1087,37 @@
     "text": {
       "ink": {
         "$type": "color",
-        "$value": "{global.warm.950}",
+        "$value": "{global.navy.900}",
         "$description": "Chữ chính",
         "$extensions": {
           "geoagent": {
             "css": "--ink",
             "figma": "text/ink",
-            "dark": "{global.dusk.50}"
+            "dark": "{global.night.50}"
           }
         }
       },
       "ink-2": {
         "$type": "color",
-        "$value": "{global.warm.700}",
+        "$value": "{global.slate.700}",
         "$description": "Chữ phụ, icon trung tính, giờ gửi",
         "$extensions": {
           "geoagent": {
             "css": "--ink-2",
             "figma": "text/ink-2",
-            "dark": "{global.dusk.300}"
+            "dark": "{global.night.300}"
           }
         }
       },
       "link": {
         "$type": "color",
-        "$value": "{global.red.700}",
+        "$value": "{global.blue.700}",
         "$description": "Chữ link trong tin nhắn (luôn kèm gạch chân)",
         "$extensions": {
           "geoagent": {
             "css": "--link",
             "figma": "text/link",
-            "dark": "{global.coral.400}"
+            "dark": "{global.blue.300}"
           }
         }
       },
@@ -1169,7 +1129,7 @@
           "geoagent": {
             "css": "--on-brand",
             "figma": "text/on-brand",
-            "dark": "{global.dusk.950}"
+            "dark": "{global.night.950}"
           }
         }
       },
@@ -1181,7 +1141,7 @@
           "geoagent": {
             "css": "--danger",
             "figma": "text/danger",
-            "dark": "{global.coral.300}"
+            "dark": "{global.red.300}"
           }
         }
       }
@@ -1189,49 +1149,49 @@
     "border": {
       "line": {
         "$type": "color",
-        "$value": "{global.warm.300}",
+        "$value": "{global.slate.300}",
         "$description": "Viền nhạt: nút cuộn, đầu bảng",
         "$extensions": {
           "geoagent": {
             "css": "--line",
             "figma": "border/line",
-            "dark": "{global.dusk.750}"
+            "dark": "{global.night.700}"
           }
         }
       },
       "rule": {
         "$type": "color",
-        "$value": "{global.warm.200}",
+        "$value": "{global.slate.200}",
         "$description": "Đường kẻ: header, hàng bảng, phân cách",
         "$extensions": {
           "geoagent": {
             "css": "--rule",
             "figma": "border/rule",
-            "dark": "{global.dusk.850}"
+            "dark": "{global.night.750}"
           }
         }
       },
       "line-strong": {
         "$type": "color",
-        "$value": "{global.warm.550}",
+        "$value": "{global.slate.500}",
         "$description": "Viền điều khiển (ô soạn tin), 3,42:1 trên trắng",
         "$extensions": {
           "geoagent": {
             "css": "--line-strong",
             "figma": "border/line-strong",
-            "dark": "{global.dusk.500}"
+            "dark": "{global.night.500}"
           }
         }
       },
       "bubble-edge": {
         "$type": "color",
-        "$value": "{global.warm.400}",
+        "$value": "{global.slate.400}",
         "$description": "Viền bóng tin của bot",
         "$extensions": {
           "geoagent": {
             "css": "--bubble-edge",
             "figma": "border/bubble-edge",
-            "dark": "{global.dusk.750}"
+            "dark": "{global.night.700}"
           }
         }
       }
@@ -1245,45 +1205,81 @@
           "geoagent": {
             "css": "--focus",
             "figma": "state/focus",
-            "dark": "{global.blue.400}"
+            "dark": "{global.blue.300}"
           }
         }
       },
       "offline": {
         "$type": "color",
-        "$value": "{global.warm.500}",
+        "$value": "{global.slate.500}",
         "$description": "Chấm trạng thái trên avatar",
         "$extensions": {
           "geoagent": {
             "css": "--status-offline",
             "figma": "state/offline",
-            "dark": "{global.dusk.500}"
+            "dark": "{global.night.500}"
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{global.green.700}",
+        "$description": "Trạng thái thành công (chỉ dùng cho thông báo trong app)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--status-success",
+            "figma": "state/success",
+            "dark": "{global.green.300}"
+          }
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{global.blue.600}",
+        "$description": "Trạng thái thông tin (chỉ dùng cho thông báo trong app)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--status-info",
+            "figma": "state/info",
+            "dark": "{global.blue.350}"
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{global.gold.600}",
+        "$description": "Trạng thái cảnh báo: dùng cho icon, nền, viền; không dùng làm màu chữ trên nền trắng (tương phản thấp)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--status-warning",
+            "figma": "state/warning",
+            "dark": "{global.gold.500}"
           }
         }
       }
     },
     "avatar": {
-      "red-bg": {
+      "blue-bg": {
         "$type": "color",
-        "$value": "{global.red.50}",
+        "$value": "{global.blue.50}",
         "$description": "Avatar sắc 1 (nền)",
         "$extensions": {
           "geoagent": {
-            "css": "--avatar-red-bg",
-            "figma": "avatar/red-bg",
-            "dark": "{global.ember.920}"
+            "css": "--avatar-blue-bg",
+            "figma": "avatar/blue-bg",
+            "dark": "{global.blue.920}"
           }
         }
       },
-      "red-fg": {
+      "blue-fg": {
         "$type": "color",
-        "$value": "{global.red.750}",
+        "$value": "{global.blue.800}",
         "$description": "Avatar sắc 1 (chữ)",
         "$extensions": {
           "geoagent": {
-            "css": "--avatar-red-fg",
-            "figma": "avatar/red-fg",
-            "dark": "{global.ember.200}"
+            "css": "--avatar-blue-fg",
+            "figma": "avatar/blue-fg",
+            "dark": "{global.blue.200}"
           }
         }
       },
@@ -1361,25 +1357,25 @@
       },
       "selected-bg": {
         "$type": "color",
-        "$value": "{global.red.150}",
+        "$value": "{global.blue.100}",
         "$description": "Avatar trong mục sidebar đang chọn",
         "$extensions": {
           "geoagent": {
             "css": "--avatar-selected-bg",
             "figma": "avatar/selected-bg",
-            "dark": "{global.dusk.950}"
+            "dark": "{global.night.950}"
           }
         }
       },
       "frame-bg": {
         "$type": "color",
-        "$value": "{global.alpha.warm-25-a16}",
-        "$description": "Avatar trên sidebar đỏ: trắng ấm 16%",
+        "$value": "{global.alpha.white-a16}",
+        "$description": "Avatar trên sidebar xanh: trắng 16%",
         "$extensions": {
           "geoagent": {
             "css": "--avatar-frame-bg",
             "figma": "avatar/frame-bg",
-            "dark": "{global.alpha.warm-25-a16}"
+            "dark": "{global.alpha.white-a16}"
           }
         }
       }
@@ -1575,6 +1571,63 @@
           "geoagent": {
             "css": "--sidebar-item-action-bg-hover-selected",
             "figma": "sidebar/item-action-bg-hover-selected"
+          }
+        }
+      }
+    },
+    "sidebar-expand": {
+      "bg": {
+        "$type": "color",
+        "$value": "{alias.sidebar.frame}",
+        "$description": "Nút mở danh sách nổi ở góc trái khi sidebar đã thu gọn (cùng màu sidebar)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--sidebar-expand-bg",
+            "figma": "sidebar-expand/bg"
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{alias.sidebar.frame-hover}",
+        "$description": "Nền nút mở khi rê chuột",
+        "$extensions": {
+          "geoagent": {
+            "css": "--sidebar-expand-bg-hover",
+            "figma": "sidebar-expand/bg-hover"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{alias.sidebar.frame-edge}",
+        "$description": "Viền nút mở: tách nút khỏi nền vùng hội thoại ở giao diện tối (3,85:1)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--sidebar-expand-border",
+            "figma": "sidebar-expand/border"
+          }
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{alias.sidebar.on-frame}",
+        "$description": "Icon nút mở",
+        "$extensions": {
+          "geoagent": {
+            "css": "--sidebar-expand-icon",
+            "figma": "sidebar-expand/icon"
+          }
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{alias.state.focus}",
+        "$description": "Viền focus nút mở (nằm trên nền vùng hội thoại)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--sidebar-expand-focus-ring",
+            "figma": "sidebar-expand/focus-ring"
           }
         }
       }
@@ -2361,7 +2414,7 @@
       "icon": {
         "$type": "color",
         "$value": "{alias.brand.mark-glyph}",
-        "$description": "Icon trợ lý (vàng, như nhau ở hai giao diện)",
+        "$description": "Icon trợ lý (trắng, như nhau ở hai giao diện)",
         "$extensions": {
           "geoagent": {
             "css": "--bot-avatar-icon",
@@ -2473,6 +2526,17 @@
             "figma": "answer/meta"
           }
         }
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{alias.text.danger}",
+        "$description": "Chân câu trả lời: báo thao tác không thành công (sao chép lỗi)",
+        "$extensions": {
+          "geoagent": {
+            "css": "--answer-error",
+            "figma": "answer/error"
+          }
+        }
       }
     },
     "reply-action": {
@@ -2536,7 +2600,7 @@
       "bar": {
         "$type": "color",
         "$value": "{alias.text.link}",
-        "$description": "Vạch trái của đoạn trích (đỏ, sáng hơn ở giao diện tối để đạt 3:1)",
+        "$description": "Vạch trái của đoạn trích (xanh, sáng hơn ở giao diện tối để đạt 3:1)",
         "$extensions": {
           "geoagent": {
             "css": "--quote-bar",
@@ -2585,17 +2649,6 @@
           "geoagent": {
             "css": "--quote-close-bg-hover",
             "figma": "quote/close-bg-hover"
-          }
-        }
-      },
-      "title": {
-        "$type": "color",
-        "$value": "{alias.text.ink}",
-        "$description": "Dòng đầu của khung trả lời trong ô soạn tin (Trả lời GeoAgent / Trả lời đoạn trích)",
-        "$extensions": {
-          "geoagent": {
-            "css": "--quote-title",
-            "figma": "quote/title"
           }
         }
       }
@@ -2944,12 +2997,12 @@
           "color": {
             "colorSpace": "srgb",
             "components": [
-              0.1137,
-              0.0784,
-              0.0863
+              0.0431,
+              0.1216,
+              0.2667
             ],
             "alpha": 0.08,
-            "hex": "#1d1416"
+            "hex": "#0b1f44"
           },
           "offsetX": "0px",
           "offsetY": "4px",
@@ -2972,12 +3025,12 @@
           "color": {
             "colorSpace": "srgb",
             "components": [
-              0.1137,
-              0.0784,
-              0.0863
+              0.0431,
+              0.1216,
+              0.2667
             ],
             "alpha": 0.05,
-            "hex": "#1d1416"
+            "hex": "#0b1f44"
           },
           "offsetX": "0px",
           "offsetY": "1px",
@@ -2988,12 +3041,12 @@
           "color": {
             "colorSpace": "srgb",
             "components": [
-              0.1137,
-              0.0784,
-              0.0863
+              0.0431,
+              0.1216,
+              0.2667
             ],
             "alpha": 0.05,
-            "hex": "#1d1416"
+            "hex": "#0b1f44"
           },
           "offsetX": "0px",
           "offsetY": "6px",
@@ -3016,12 +3069,12 @@
           "color": {
             "colorSpace": "srgb",
             "components": [
-              0.1137,
-              0.0784,
-              0.0863
+              0.0431,
+              0.1216,
+              0.2667
             ],
             "alpha": 0.08,
-            "hex": "#1d1416"
+            "hex": "#0b1f44"
           },
           "offsetX": "0px",
           "offsetY": "2px",
@@ -3044,12 +3097,12 @@
           "color": {
             "colorSpace": "srgb",
             "components": [
-              0.1569,
-              0.0157,
-              0.0235
+              0.0235,
+              0.0863,
+              0.2039
             ],
             "alpha": 0.35,
-            "hex": "#280406"
+            "hex": "#061634"
           },
           "offsetX": "0px",
           "offsetY": "24px",
@@ -3057,7 +3110,7 @@
           "spread": "0px"
         }
       ],
-      "$description": "Thẻ đăng nhập trên nền đỏ",
+      "$description": "Thẻ đăng nhập trên nền xanh",
       "$extensions": {
         "geoagent": {
           "tailwind": "shadow-card",
@@ -3072,12 +3125,12 @@
           "color": {
             "colorSpace": "srgb",
             "components": [
-              0.1137,
-              0.0784,
-              0.0863
+              0.0431,
+              0.1216,
+              0.2667
             ],
             "alpha": 0.18,
-            "hex": "#1d1416"
+            "hex": "#0b1f44"
           },
           "offsetX": "8px",
           "offsetY": "0px",

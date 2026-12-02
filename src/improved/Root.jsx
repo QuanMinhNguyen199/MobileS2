@@ -159,7 +159,7 @@ export default function Root() {
                   alt=""
                   width="512"
                   height="512"
-                  className="size-[104px] drop-shadow-[0_6px_16px_rgb(80_0_0_/_0.35)]"
+                  className="size-[104px] drop-shadow-[0_6px_16px_rgb(6_22_52_/_0.35)]"
                 />
               </div>
               <motion.p

@@ -1,7 +1,7 @@
 
 // Trang Token: tìm kiếm, sao chép, và xem file token khác bằng kéo thả / chọn file.
 // Nội dung dựng bằng token-view.js, cùng module với script build, nên file thả vào hiển thị giống trang gốc.
-import { renderTokenView, esc } from "./token-view.js?v=fce80d8336";
+import { renderTokenView, esc } from "./token-view.js?v=85f626272f";
 
 const $ = (s) => document.querySelector(s);
 const content = $("#tk-content"), nav = $("#tk-nav"), search = $("#tk-search"), count = $("#tk-count"), empty = $("#tk-empty");

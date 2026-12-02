@@ -1,13 +1,13 @@
 # GeoAgent Icons v3
 
-80 icon cho GeoAgent, dựng trên Lucide (lucide-react, giấy phép ISC). Tên, nhóm và nhãn tiếng Việt là của GeoAgent; riêng dấu hiệu trợ lý (assistant) được vẽ riêng theo cùng kiểu nét.
+82 icon cho GeoAgent, dựng trên Lucide (lucide-react, giấy phép ISC). Tên, nhóm và nhãn tiếng Việt là của GeoAgent; riêng dấu hiệu trợ lý (assistant) được vẽ riêng theo cùng kiểu nét.
 
 ## Quy chuẩn
 
 - Lưới 24 × 24, nét 1.75 px, đầu và góc nét tròn. Độ dày nét giữ nguyên ở mọi cỡ (absoluteStrokeWidth).
 - 16 px cho icon phụ, 20 px mặc định, 24 px cho thao tác nổi bật.
 - Màu currentColor: tự theo màu chữ của component. Không tô cố định màu thương hiệu trong file.
-- Sidebar đỏ: trắng ấm; vùng sáng: màu chữ hoặc đỏ thương hiệu. Giữ tương phản icon chức năng tối thiểu 3:1.
+- Sidebar xanh: trắng; vùng sáng: màu chữ hoặc xanh thương hiệu. Giữ tương phản icon chức năng tối thiểu 3:1.
 - Dấu hiệu assistant (bong bóng hội thoại và dấu định vị) là đề xuất thiết kế, chưa được kiểm chứng nhận diện với người dùng. Không thay thế logo.
 
 ## React
@@ -44,7 +44,7 @@ Trong React: <GeoIcon name="back" platform="ios" />. Mặc định platform="sha
 
 ## Đổi màu và tải PNG trên trang catalog
 
-- Màu cả bộ: chọn ở thanh công cụ; ô đầu tiên (đỏ GeoAgent) là màu mặc định.
+- Màu cả bộ: chọn ở thanh công cụ; ô đầu tiên (xanh lam KH&CN) là màu mặc định.
 - Màu riêng: bấm một icon, chọn màu trong hộp thoại; Áp dụng màu này cho tất cả đặt màu đó cho cả bộ và bỏ các màu riêng.
 - SVG tải riêng, trong ZIP và sprite được tự động tối ưu bằng SVGO ngay trong trình duyệt. Giữ viewBox, kích thước, nhãn và ID sprite; nếu tối ưu lỗi thì tải bản gốc.
 - Tải dạng SVG hoặc PNG. PNG có cỡ đúng bằng Kích thước đang chọn (16 đến 48 px). Tải cả bộ tạo file .zip của bộ đang xem ngay trong trình duyệt.

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { LOGIN_ASSETS } from "../assets.js";
 import { CURRENT_USER, FILTERS } from "../data.js";
-import { ChatIcon, CloseIcon, EditIcon, FavoriteFilledIcon, FavoriteIcon, MoreIcon, UnreadIcon } from "../icons.jsx";
+import { ChatIcon, CloseIcon, EditIcon, SidebarCollapseIcon, SidebarExpandIcon, FavoriteFilledIcon, FavoriteIcon, MoreIcon, UnreadIcon } from "../icons.jsx";
 import { conversationActions } from "../conversationActions.js";
 import FilterMenu from "./FilterMenu.jsx";
 import PopupMenu from "./PopupMenu.jsx";
@@ -10,8 +10,8 @@ import Settings from "./Settings.jsx";
 const FILTER_ICONS = { unread: UnreadIcon, favorite: FavoriteIcon };
 const FILTER_OPTIONS = [{ key: null, label: "Tất cả", Icon: ChatIcon }, ...FILTERS.map((f) => ({ ...f, Icon: FILTER_ICONS[f.key] }))];
 
-// Sidebar đỏ thương hiệu. Kiểu chữ: Plus Jakarta Sans cho tên sản phẩm, Inter cho phần còn lại.
-export default function Sidebar({ conversations, activeId, showActive, onOpen, onUpdate, onRequestDelete, onNewChat, onLogout, query, onQuery, logoRef, logoHidden, onClose, className = "" }) {
+// Sidebar xanh thương hiệu. Kiểu chữ: Plus Jakarta Sans cho tên sản phẩm, Inter cho phần còn lại.
+export default function Sidebar({ conversations, activeId, showActive, onOpen, onUpdate, onRequestDelete, onNewChat, onLogout, query, onQuery, logoRef, logoHidden, onClose, collapseControl, className = "" }) {
   const [filter, setFilter] = useState(null);
   const [editing, setEditing] = useState(null); // id phiên đang đổi tên
   const list = useRef(null);
@@ -36,6 +36,21 @@ export default function Sidebar({ conversations, activeId, showActive, onOpen, o
           <p className="font-heading text-wordmark">GeoAgent</p>
           <p className="text-xs leading-4 text-sidebar-text-muted">Trợ lý AI thông minh</p>
         </div>
+        {/* Máy tính: nút thu gọn cạnh logo; khi đang peek thì là nút ghim danh sách mở lại */}
+        {collapseControl && (
+          <button
+            type="button"
+            data-sidebar-toggle
+            onClick={collapseControl.onClick}
+            aria-label={collapseControl.label}
+            title={collapseControl.label}
+            aria-expanded={collapseControl.expanded}
+            aria-controls="desktop-conversations"
+            className="sidebar-collapse -mr-1 grid size-9 shrink-0 place-items-center rounded-full text-sidebar-icon hover:bg-sidebar-item-bg-hover hover:text-sidebar-text focus-visible:outline-2 focus-visible:outline-sidebar-focus-ring [&_svg]:size-5"
+          >
+            {collapseControl.expanded ? <SidebarCollapseIcon /> : <SidebarExpandIcon />}
+          </button>
+        )}
         {onClose && (
           <button
             type="button"
@@ -60,7 +75,7 @@ export default function Sidebar({ conversations, activeId, showActive, onOpen, o
         </button>
       </div>
 
-      {/* Ô tìm kiếm: nền đỏ tối, viền và placeholder đủ rõ; nút xóa chỉ hiện khi đã gõ */}
+      {/* Ô tìm kiếm: nền xanh tối, viền và placeholder đủ rõ; nút xóa chỉ hiện khi đã gõ */}
       <label className="relative mx-3 mt-2 flex h-9 items-center pointer-coarse:h-11 rounded-full border border-search-border bg-search-bg px-4 focus-within:border-search-border-focus focus-within:ring-1 focus-within:ring-search-border-focus">
         <span className="sr-only">Tìm hội thoại</span>
         <input

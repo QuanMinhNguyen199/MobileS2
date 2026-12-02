@@ -73,17 +73,17 @@ export const ICONS = {
   pending: item("Đang gửi", "feedback", "Clock"),
   read: item("Đã đọc", "feedback", "CheckCheck"),
   favorite: item("Yêu thích", "conversation", "Star"),
-  // Dấu hiệu thương hiệu, lấy từ public/app/logo.svg (bỏ nền ô vuông đỏ): chữ G khối đặc ôm bong bóng hội thoại,
+  // Dấu hiệu thương hiệu, lấy từ public/app/logo.svg (bỏ nền ô vuông xanh): chữ G khối đặc ôm bong bóng hội thoại,
   // hai mắt và ăng-ten. Giữ dạng khối như logo (không chuyển sang nét) để nhận ra ngay; đơn sắc, màu theo currentColor.
   // Hình vẽ ở hệ tọa độ 512 của logo rồi thu về lưới 24 bằng BRAND (cùng một ma trận cho mọi phần).
   assistant: custom(
     "Trợ lý GeoAgent",
     "conversation",
-    brand("path", { d: "M292 112A164 164 0 1 0 418.8 252H362V308A40 40 0 0 1 322 348H252L186 392 198 340A40 40 0 0 1 170 302V234A40 40 0 0 1 214 194H292Z" }),
-    brand("rect", { x: 207, y: 256, width: 36, height: 36, rx: 8 }),
-    brand("rect", { x: 267, y: 256, width: 36, height: 36, rx: 8 }),
-    brand("path", { d: "M294 116 336 76", fill: "none", stroke: "currentColor", strokeWidth: 16, strokeLinecap: "round" }),
-    brand("circle", { cx: 340, cy: 72, r: 18 })
+    brand("path", { d: "M298.3 118.7A160 160 0 1 0 414 248H352V293A55 55 0 0 1 297 348H240L177 382 185 339.1A55 55 0 0 1 160 293V253A55 55 0 0 1 215 198H306.3Z" }),
+    brand("circle", { cx: 227, cy: 273, r: 17 }),
+    brand("circle", { cx: 285, cy: 273, r: 17 }),
+    brand("path", { d: "M294 113 336 67", fill: "none", stroke: "currentColor", strokeWidth: 15, strokeLinecap: "round" }),
+    brand("circle", { cx: 336, cy: 67, r: 18 })
   ),
   plus: item("Thêm", "compose", "Plus"),
   attach: item("Đính kèm tệp", "compose", "Paperclip"),
@@ -123,6 +123,8 @@ export const ICONS = {
   table: item("Bảng", "data", "Table"),
   chart: item("Biểu đồ", "data", "ChartColumn"),
   panel: item("Mở bảng bên", "navigation", "PanelRight"),
+  "sidebar-collapse": item("Thu gọn danh sách", "navigation", "PanelLeftClose"),
+  "sidebar-expand": item("Mở danh sách", "navigation", "PanelLeftOpen"),
   expand: item("Phóng to", "navigation", "Maximize2"),
   history: item("Lịch sử", "navigation", "History"),
 };

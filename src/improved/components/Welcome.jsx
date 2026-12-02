@@ -19,7 +19,7 @@ export default function Welcome({ active, onLogin, error = "" }) {
       )}
 
       <h1 className="mt-5 text-display text-balance">Chào mừng tới GeoAgent</h1>
-      <p className="mt-2 text-sm leading-relaxed text-pretty text-login-card-text-muted">Trợ lý AI cho nghiệp vụ thuế và kế toán.</p>
+      <p className="mt-2 text-sm leading-relaxed text-pretty text-login-card-text-muted">Trợ lý AI của Sở Khoa học và Công nghệ Hà Nội.</p>
 
       {/* Đăng nhập thất bại: báo ngay trên nút, giữ nút để thử lại */}
       <p role="alert" className="m-0 w-full empty:hidden">
