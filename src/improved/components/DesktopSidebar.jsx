@@ -3,11 +3,12 @@ import Sidebar from "./Sidebar.jsx";
 import { SidebarExpandIcon } from "../icons.jsx";
 
 // Sidebar máy tính: rộng cố định, thu gọn bằng nút cạnh logo.
-// Đã thu gọn: chỉ còn nút mở nổi ở góc trái. Rê chuột lên nút (hoặc mép trái màn hình) thì danh sách
+// Đã thu gọn: chỉ còn nút mở nổi ở góc trái. Rê chuột lên nút (dừng ~150ms, lướt qua không tính) thì danh sách
 // trượt ra nổi trên nội dung (peek), giữ mở khi con trỏ đi vào danh sách, đóng khi rời đi hoặc bấm Esc.
 // Bấm nút thì ghim danh sách mở lại như cũ. Bàn phím: focus vào nút cũng mở peek, Tab đi tiếp vào danh sách.
 const WIDTH = 264;
 const CLOSE_DELAY = 220;
+const OPEN_DELAY = 150; // ý định rê chuột: lướt ngang qua nút không mở danh sách
 
 export default function DesktopSidebar({ hidden, ...sidebarProps }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -19,6 +20,10 @@ export default function DesktopSidebar({ hidden, ...sidebarProps }) {
 
   const cancelClose = () => clearTimeout(closeTimer.current);
   const openPeek = () => { cancelClose(); setPeek(true); };
+  const scheduleOpen = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setPeek(true), OPEN_DELAY);
+  };
   const scheduleClose = () => {
     cancelClose();
     closeTimer.current = setTimeout(() => setPeek(false), CLOSE_DELAY);
@@ -31,6 +36,8 @@ export default function DesktopSidebar({ hidden, ...sidebarProps }) {
   }, [collapsed, hidden]);
 
   // Chỉ chuột mới peek khi rê; cảm ứng/bút chạm thì bấm để mở hẳn
+  // Nút: chờ một nhịp mới mở. Danh sách đang hiện: giữ mở ngay khi con trỏ đi vào.
+  const onButtonEnter = (event) => event.pointerType === "mouse" && (peek ? openPeek() : scheduleOpen());
   const onHoverEnter = (event) => event.pointerType === "mouse" && openPeek();
   const onHoverLeave = (event) => event.pointerType === "mouse" && scheduleClose();
 
@@ -76,7 +83,6 @@ export default function DesktopSidebar({ hidden, ...sidebarProps }) {
     >
       {collapsed && (
         <>
-          <div aria-hidden="true" className="sidebar-edge" onPointerEnter={onHoverEnter} onPointerLeave={onHoverLeave} />
           <button
             ref={expandButton}
             type="button"
@@ -86,7 +92,7 @@ export default function DesktopSidebar({ hidden, ...sidebarProps }) {
             aria-expanded={false}
             aria-controls="desktop-conversations"
             onClick={expand}
-            onPointerEnter={onHoverEnter}
+            onPointerEnter={onButtonEnter}
             onPointerLeave={onHoverLeave}
             onFocus={(event) => {
               if (quietFocus.current) { quietFocus.current = false; return; }

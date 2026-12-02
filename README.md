@@ -1,6 +1,8 @@
-# MobileS1 — GeoAgent
+# MobileS2 — GeoAgent
 
-Giao diện React + Vite. Yêu cầu Node.js 22.12+ và npm.
+GeoAgent là trợ lý AI của Sở Khoa học và Công nghệ Hà Nội. Repository này chứa giao diện web/mobile dựng bằng React + Vite, theo bộ nhận diện Sở KH&CN (Xanh lam KH&CN, Vàng Thổ, Trắng Kim), có giao diện sáng và tối.
+
+Yêu cầu Node.js 22.12+ và npm.
 
 ## Chạy trên máy
 
@@ -9,18 +11,47 @@ npm ci
 npm run dev
 ```
 
+## Cấu trúc chính
+
+| Thư mục | Nội dung |
+|---|---|
+| `src/improved/` | Bản giao diện đang chạy (`src/Shell.jsx` chỉ nạp bản này). Mọi thay đổi giao diện đưa vào đây. |
+| `src/original/` | Bản gốc cũ, giữ để tham chiếu, không chạy và không sửa. |
+| `src/index.css` | CSS của bản chính, viết dưới `:root[data-variant="improved"]`. |
+| `tokens/` | Design token (màu, kiểu chữ, bo góc, đổ bóng), khớp Figma. Xem `tokens/README.md`. |
+| `public/app/` | Logo, icon cài đặt app (PWA). |
+| `public/geoagent-icons/` | Thư viện icon và trang token, sinh bằng `npm run icons:export`. |
+| `figma-plugin/` | Plugin Figma **Sở KH&CN DS Builder**: dựng và đồng bộ design system trong Figma. |
+
+## Design token
+
+Token nằm ở `tokens/geoagent.tokens.json`, chia ba tầng Global → Alias → Component. Alias có cả bản sáng và bản tối.
+
+```sh
+npm run tokens        # sinh src/tokens.css và cập nhật bảng token trong figma-plugin/code.js
+npm run tokens:check  # kiểm tra src/tokens.css và plugin có khớp tokens JSON không
+```
+
+Không sửa tay `src/tokens.css`. Component dùng class theo token tầng Component (`bg-sidebar-bg`, `text-message`, `rounded-bubble`…), không dùng mã màu cứng hay `dark:`.
+
+## Plugin Figma
+
+Trong Figma: **Plugins → Development → Import plugin from manifest…**, chọn `figma-plugin/manifest.json`. Sau mỗi lần đổi token, chạy `npm run tokens` rồi chạy lại plugin để cập nhật biến và component trong file Figma.
+
 ## Deploy GitHub Pages bằng GitHub Actions
 
 Workflow: `.github/workflows/deploy-pages.yml`.
 
-1. Đưa mã nguồn và workflow lên nhánh `main` của repository `QuanMinhNguyen199/MobileS1`.
+1. Đưa mã nguồn lên nhánh `main` của repository `QuanMinhNguyen199/MobileS2`.
 2. Trong repository, mở **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
 3. Trong tab **Actions**, chọn **Deploy GeoAgent to GitHub Pages → Run workflow** nếu lần push đầu diễn ra trước khi bật Pages.
 4. Mở URL trong kết quả deployment sau khi workflow thành công.
 
-Địa chỉ dự kiến: https://quanminhnguyen199.github.io/MobileS1/
+Địa chỉ dự kiến: https://quanminhnguyen199.github.io/MobileS2/
 
-Trang icon: https://quanminhnguyen199.github.io/MobileS1/geoagent-icons/index.html
+Trang icon: https://quanminhnguyen199.github.io/MobileS2/geoagent-icons/index.html
+
+Trang token: https://quanminhnguyen199.github.io/MobileS2/geoagent-icons/tokens.html
 
 Mỗi lần push lên `main`, workflow cài dependency từ lockfile, xuất icon, build rồi deploy thư mục `dist`. Không cần commit `node_modules` hoặc `dist`, không cần thêm token cá nhân.
 
@@ -36,19 +67,16 @@ npm run preview
 
 `dist/` là bộ file tĩnh để deploy. Xem qua HTTP bằng lệnh preview; không mở `index.html` bằng `file://`.
 
-## Dùng file ZIP đã build
+## Deploy thủ công từ file ZIP
 
-File bàn giao trên máy: `release/geoagent-github-pages.zip`.
+Nếu không dùng GitHub Actions: build như trên rồi nén **nội dung bên trong** `dist/` thành ZIP (thư mục `release/` dùng để chứa file này và không được đưa lên repository).
 
-Để deploy thủ công, giải nén rồi đưa **nội dung bên trong ZIP** lên thư mục gốc của một nhánh `gh-pages` hoặc repository chỉ chứa site tĩnh. `index.html` phải nằm ngay ở gốc nhánh, cùng `assets/`, `login/` và `geoagent-icons/`.
+Giải nén lên thư mục gốc của một nhánh `gh-pages` hoặc repository chỉ chứa site tĩnh. `index.html` phải nằm ngay ở gốc nhánh, cùng `assets/`, `login/` và `geoagent-icons/`. Chọn **Settings → Pages → Source: Deploy from a branch**, chọn nhánh đó và thư mục **/(root)**. Chỉ chọn một trong hai cách deploy.
 
-Chọn **Settings → Pages → Source: Deploy from a branch**, chọn nhánh chứa file tĩnh và thư mục **/(root)**. Đây là cách thay thế cho workflow Actions; chỉ chọn một cách deploy.
-
-File ZIP là bản chụp tại thời điểm build. Sau khi sửa mã nguồn cần build và đóng gói lại.
+File ZIP là bản chụp tại thời điểm build; sau khi sửa mã nguồn cần build và đóng gói lại.
 
 ## Phạm vi bản demo
 
-Đăng nhập và phản hồi AI hiện là mô phỏng trong frontend. GitHub Pages phục vụ giao diện tĩnh; không cung cấp API hay máy chủ xác thực cho ứng dụng này.
+Đăng nhập và phản hồi AI hiện là mô phỏng trong frontend; số liệu trong hội thoại mẫu chỉ để minh họa. GitHub Pages phục vụ giao diện tĩnh, không cung cấp API hay máy chủ xác thực cho ứng dụng này.
 
 Tài liệu: [Vite — static deploy](https://vite.dev/guide/static-deploy), [GitHub — deploy bằng Actions](https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically).
-# MobileS2
