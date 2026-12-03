@@ -67,7 +67,8 @@ export default function Settings({ name, onLogout }) {
       {open && (
         <div
           id={`${id}-panel`}
-          className="absolute inset-x-0 bottom-full z-30 mb-2 rounded-2xl border border-menu-border bg-menu-bg p-2 text-menu-text shadow-float"
+          // mb-4: chân sidebar có lề trên 8px rồi mới tới đường kẻ; cách nút 16px để bảng nằm trên đường kẻ 8px
+          className="absolute inset-x-0 bottom-full z-30 mb-4 rounded-2xl border border-menu-border bg-menu-bg p-2 text-menu-text shadow-float"
         >
           <fieldset className="m-0 border-0 p-0">
             <legend className="px-2 pt-1 pb-2 text-xs font-medium text-menu-text-muted">Giao diện</legend>

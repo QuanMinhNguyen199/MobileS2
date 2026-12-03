@@ -36,9 +36,19 @@ Không sửa tay `src/tokens.css`. Component dùng class theo token tầng Compo
 
 ## Plugin Figma
 
-Trong Figma: **Plugins → Development → Import plugin from manifest…**, chọn `figma-plugin/manifest.json`. Plugin có hai lệnh:
+Plugin **Sở KH&CN DS Builder** (`figma-plugin/`) dựng design system Sở KH&CN trong Figma, kể cả từ file trống. Trong Figma: **Plugins → Development → Import plugin from manifest…**, chọn `figma-plugin/manifest.json`. Plugin có các lệnh:
 
-- **Đồng bộ biến (Sáng + Tối)**: chạy trên file bất kỳ, kể cả file trống. Tạo hoặc cập nhật bộ biến theo `tokens/geoagent.tokens.json`:
+- **Dựng design system (tạo mới hoặc cập nhật)**: file trống thì tạo trang "GeoAgent Design System" với khung `GeoAgent DS` gồm:
+  - 01 Màu, 02 Kiểu chữ, 03 Bo góc và đổ bóng, 04 Icon (82 icon của web), 05 Component;
+  - bộ biến, 16 kiểu chữ, 5 đổ bóng;
+  - toàn bộ component theo web (avatar, nút, sidebar, tin nhắn, bảng, ô soạn tin, menu, hộp thoại…);
+  - khung bản tối `GeoAgent DS · Dark`.
+
+  File đã dựng thì cập nhật theo token và code hiện tại. Cuối lệnh có báo cáo tự kiểm tra và nút tải `tokens.json`.
+- **Dùng component của trang Design System**: instance trên trang đang mở mà component gốc nằm ở file/thư viện khác được đổi sang component cùng tên (cùng bộ, biến thể khớp nhiều thuộc tính nhất) trong khung `GeoAgent DS` của file. Component không có bản tương ứng được giữ nguyên và liệt kê trong báo cáo.
+- **Cập nhật màu trang đang mở**: cho trang vẽ tay (vd. trang Mobile). Đồng bộ biến, rồi gắn mọi màu tô cứng vào biến màu đúng vai trò (chữ, viền hay nền). Plugin nhận ra cả màu của các bảng token cũ (bản thuế) và đổi màu gradient. Lệnh cũng sửa vai trò gắn sai từ file cũ: khối lớn (từ 200 × 200) gắn `brand/brand` chuyển sang `sidebar/frame`, chữ trên khối đó gắn `text/on-brand` chuyển sang `sidebar/on-frame`. Màu không nhận ra được giữ nguyên và liệt kê trong báo cáo. Gồm cả lớp bên trong instance (icon lồng trong component hay mang màu cũ đặt đè).
+- **Chuyển sang giao diện sáng / tối**: đổi mọi màu đã gắn biến của vùng chọn (không chọn gì: cả trang) sang biến cùng tên ở bộ sáng hoặc bộ Dark, kể cả lớp trong instance và gradient nền. Muốn có cả hai bản của một trang: nhân bản trang rồi chuyển mỗi bản sang một giao diện.
+- **Chỉ đồng bộ biến (Sáng + Tối)**: chỉ tạo hoặc cập nhật bộ biến theo `tokens/geoagent.tokens.json`:
 
   | Bộ biến | Mode | Nội dung |
   |---|---|---|
@@ -47,10 +57,9 @@ Trong Figma: **Plugins → Development → Import plugin from manifest…**, ch�
   | `GeoAgent / Component` | Value | Bộ phận component, trỏ về Alias nên đổi theo mode Light/Dark |
   | `GeoAgent / Size` | Value | Bo góc `radius/*` |
 
-  Đổi giao diện trong Figma: chọn khung → **Appearance** → mode của `GeoAgent / Alias`. Nếu gói Figma không cho thêm mode, plugin tạo thêm `GeoAgent / Alias Dark` và `GeoAgent / Component Dark` (cùng tên biến, chỉ chứa bản tối).
-- **Dựng design system**: dựng lại component và khung bản tối trên trang "GeoAgent Design System" (cần sẵn khung `GeoAgent DS`).
+Gói Figma Free (Starter) chỉ cho 1 mode mỗi bộ biến. Khi đó plugin tạo thêm `GeoAgent / Alias Dark` và `GeoAgent / Component Dark` (cùng tên biến, chỉ chứa bản tối). Gói Professional trở lên có mode Dark trong `GeoAgent / Alias`: chọn khung → **Appearance** để đổi giao diện.
 
-Sau mỗi lần đổi token, chạy `npm run tokens` (cập nhật bảng token trong `figma-plugin/code.js`) rồi chạy lại lệnh **Đồng bộ biến**.
+Dữ liệu trong `figma-plugin/code.js` sinh tự động, không sửa tay. `npm run tokens` cập nhật màu, kiểu chữ, đổ bóng và bo góc. `npm run icons:export` cập nhật bộ icon. Sau đó chạy lại plugin.
 
 ## Deploy GitHub Pages bằng GitHub Actions
 

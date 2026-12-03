@@ -28,7 +28,7 @@ const dialogProps = (ref) => ({
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close("cancel");
   },
   className:
-    "m-auto w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-menu-border bg-menu-bg p-5 text-menu-text shadow-card backdrop:bg-overlay-scrim",
+    "m-auto w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-menu-border bg-dialog-bg p-5 text-menu-text shadow-card backdrop:bg-overlay-scrim",
 });
 
 // target: { id, topic } hoặc null. onConfirm(id) chạy khi bấm Xóa; onDone() khi hộp đóng (dù xóa hay hủy).
@@ -89,7 +89,7 @@ export function RenameDialog({ target, onSave, onDone }) {
           id={`${id}-input`}
           autoComplete="off"
           maxLength={120}
-          className="block h-11 w-full rounded-xl border border-composer-border bg-menu-bg px-3 text-sm text-menu-text outline-none focus-visible:border-focus-ring focus-visible:ring-1 focus-visible:ring-focus-ring"
+          className="block h-11 w-full rounded-xl border border-composer-border bg-dialog-bg px-3 text-sm text-menu-text outline-none focus-visible:border-focus-ring focus-visible:ring-1 focus-visible:ring-focus-ring"
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.nativeEvent.isComposing) {
               e.preventDefault();

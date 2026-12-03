@@ -1022,6 +1022,18 @@
           }
         }
       },
+      "card": {
+        "$type": "color",
+        "$value": "{global.base.white}",
+        "$description": "Nền thẻ nổi trên ảnh nền (thẻ đăng nhập): trắng khi sáng, tối sâu hơn ảnh nền khi tối để thẻ tách khỏi nền",
+        "$extensions": {
+          "geoagent": {
+            "css": "--surface-card",
+            "figma": "surface/card",
+            "dark": "{global.night.950}"
+          }
+        }
+      },
       "canvas": {
         "$type": "color",
         "$value": "{global.slate.25}",
@@ -2264,8 +2276,8 @@
     "menu": {
       "bg": {
         "$type": "color",
-        "$value": "{alias.surface.surface}",
-        "$description": "Nền bảng Cài đặt",
+        "$value": "{alias.surface.raised}",
+        "$description": "Nền bảng Cài đặt và menu bật lên: sáng hơn sidebar ở giao diện tối để không lẫn",
         "$extensions": {
           "geoagent": {
             "css": "--menu-bg",
@@ -2329,11 +2341,24 @@
         }
       }
     },
-    "login-card": {
+    "dialog": {
       "bg": {
         "$type": "color",
         "$value": "{alias.surface.surface}",
-        "$description": "Thẻ đăng nhập",
+        "$description": "Nền hộp thoại (đổi tên, xóa) và ô nhập trong hộp thoại; nằm trên lớp phủ nên giữ nền thẻ",
+        "$extensions": {
+          "geoagent": {
+            "css": "--dialog-bg",
+            "figma": "dialog/bg"
+          }
+        }
+      }
+    },
+    "login-card": {
+      "bg": {
+        "$type": "color",
+        "$value": "{alias.surface.card}",
+        "$description": "Thẻ đăng nhập (tối hơn ảnh nền ở giao diện tối)",
         "$extensions": {
           "geoagent": {
             "css": "--login-card-bg",

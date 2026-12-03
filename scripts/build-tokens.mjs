@@ -162,6 +162,10 @@ const pluginData = {
   component: comp.map(([p, tok]) => ({ name: p.slice(1).join("/"), alias: refName(tok.$value, "alias"), css: cssName(tok, "--" + p.slice(1).join("-")), desc: tok.$description || "" })),
   // Bo góc cho bộ biến "GeoAgent / Size": [tên, px, mô tả]
   radius: Object.entries(T.radius || {}).map(([k, tok]) => [k, parseFloat(tok.$value), tok.$description || ""]),
+  // Kiểu chữ: [tên Figma, font, độ đậm, cỡ px, line-height (số = bội, "Npx" = px), letter-spacing ("Nem" / "Npx" / null), mô tả]
+  typography: Object.values(T.typography || {}).map((tok) => { const v = tok.$value; return [tok.$extensions?.geoagent?.figma, v.fontFamily, v.fontWeight, parseFloat(v.fontSize), v.lineHeight, v.letterSpacing || null, tok.$description || ""]; }),
+  // Đổ bóng: [tên Figma, [[hex, alpha, x, y, blur, spread]…], mô tả]
+  shadow: Object.values(T.shadow || {}).map((tok) => [tok.$extensions?.geoagent?.figma, tok.$value.map((s) => [s.color.hex, s.color.alpha, parseFloat(s.offsetX), parseFloat(s.offsetY), parseFloat(s.blur), parseFloat(s.spread)]), tok.$description || ""]),
 };
 const pluginBlock = `// <token-data> SINH TỰ ĐỘNG bởi npm run tokens từ tokens/geoagent.tokens.json. Không sửa tay.\nconst TOKEN_DATA = ${JSON.stringify(pluginData)};\n// </token-data>`;
 const pluginSrc = fs.existsSync(PLUGIN) ? fs.readFileSync(PLUGIN, "utf8") : null;

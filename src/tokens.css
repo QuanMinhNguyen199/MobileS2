@@ -90,6 +90,7 @@
   --surface: var(--base-white); /* Nền trắng: header, thẻ, ô soạn tin, bóng bot */
   --surface-2: var(--slate-50); /* Nền nút trung tính khi rê chuột */
   --surface-raised: var(--base-white); /* Nền nổi trên thẻ (nút nổi cạnh đoạn đang chọn): trắng khi sáng, sáng hơn thẻ khi tối */
+  --surface-card: var(--base-white); /* Nền thẻ nổi trên ảnh nền (thẻ đăng nhập): trắng khi sáng, tối sâu hơn ảnh nền khi tối để thẻ tách khỏi nền */
   --canvas: var(--slate-25); /* Nền vùng hội thoại */
   --panel: var(--slate-100); /* Nút tròn trong ô soạn tin khi rê chuột */
   --panel-hover: var(--slate-250); /* Panel khi rê chuột */
@@ -140,6 +141,7 @@
     --surface: var(--night-900);
     --surface-2: var(--night-850);
     --surface-raised: var(--night-800);
+    --surface-card: var(--night-950);
     --canvas: var(--night-950);
     --panel: var(--night-850);
     --panel-hover: var(--night-800);
@@ -189,6 +191,7 @@
     --surface: light-dark(var(--base-white), var(--night-900));
     --surface-2: light-dark(var(--slate-50), var(--night-850));
     --surface-raised: light-dark(var(--base-white), var(--night-800));
+    --surface-card: light-dark(var(--base-white), var(--night-950));
     --canvas: light-dark(var(--slate-25), var(--night-950));
     --panel: light-dark(var(--slate-100), var(--night-850));
     --panel-hover: light-dark(var(--slate-250), var(--night-800));
@@ -238,6 +241,7 @@
     --surface: var(--base-white);
     --surface-2: var(--slate-50);
     --surface-raised: var(--base-white);
+    --surface-card: var(--base-white);
     --canvas: var(--slate-25);
     --panel: var(--slate-100);
     --panel-hover: var(--slate-250);
@@ -286,6 +290,7 @@
     --surface: var(--night-900);
     --surface-2: var(--night-850);
     --surface-raised: var(--night-800);
+    --surface-card: var(--night-950);
     --canvas: var(--night-950);
     --panel: var(--night-850);
     --panel-hover: var(--night-800);
@@ -394,13 +399,14 @@
   --scroll-button-border: var(--line-strong); /* Viền nút cuộn: đủ 3:1 để thấy mép nút nổi trên nội dung */
   --scroll-button-icon: var(--ink-2); /* Icon */
   --scroll-button-icon-hover: var(--ink); /* Icon khi rê chuột */
-  --menu-bg: var(--surface); /* Nền bảng Cài đặt */
+  --menu-bg: var(--surface-raised); /* Nền bảng Cài đặt và menu bật lên: sáng hơn sidebar ở giao diện tối để không lẫn */
   --menu-border: var(--line); /* Viền */
   --menu-text: var(--ink); /* Chữ */
   --menu-text-muted: var(--ink-2); /* Chữ phụ, tiêu đề nhóm */
   --menu-item-bg-hover: var(--surface-2); /* Mục khi rê chuột */
   --menu-accent: var(--brand); /* Ô chọn (radio) */
-  --login-card-bg: var(--surface); /* Thẻ đăng nhập */
+  --dialog-bg: var(--surface); /* Nền hộp thoại (đổi tên, xóa) và ô nhập trong hộp thoại; nằm trên lớp phủ nên giữ nền thẻ */
+  --login-card-bg: var(--surface-card); /* Thẻ đăng nhập (tối hơn ảnh nền ở giao diện tối) */
   --login-card-text: var(--ink); /* Chữ */
   --login-card-text-muted: var(--ink-2); /* Chữ phụ */
   --login-card-divider: var(--rule); /* Đường kẻ chân thẻ */
@@ -462,6 +468,7 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-surface-raised: var(--surface-raised);
+  --color-surface-card: var(--surface-card);
   --color-canvas: var(--canvas);
   --color-panel: var(--panel);
   --color-panel-hover: var(--panel-hover);
@@ -574,6 +581,7 @@
   --color-menu-text-muted: var(--menu-text-muted);
   --color-menu-item-bg-hover: var(--menu-item-bg-hover);
   --color-menu-accent: var(--menu-accent);
+  --color-dialog-bg: var(--dialog-bg);
   --color-login-card-bg: var(--login-card-bg);
   --color-login-card-text: var(--login-card-text);
   --color-login-card-text-muted: var(--login-card-text-muted);
